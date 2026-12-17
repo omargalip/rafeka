@@ -142,6 +142,11 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 .tbl th{font-size:13.5px;color:var(--muted);font-weight:700}
 .tbl tr:last-child td{border-bottom:0}
 /* course block: night colours in both themes */
+.mini{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:18px;margin-top:-20px}
+.mini p{margin:0;font-size:14px;color:var(--muted);line-height:1.8}
+.mini a{color:var(--ink);font-weight:700;text-decoration-color:var(--red);text-underline-offset:3px}
+.mini .ml{width:44px;flex:none;filter:invert(1) brightness(.2);opacity:.6}
+@media (prefers-color-scheme:dark){.mini .ml{filter:none}}
 .course{background:var(--night);color:var(--nightink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
 .course .cin{padding:30px max(20px,5%) 26px;display:flex;flex-direction:column;gap:16px}
 .course .ey{font-size:13px;letter-spacing:.14em;color:var(--brand);font-weight:700}
@@ -173,7 +178,7 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
  <span class="eyebrow">ملف مجاني من عمر غالب · علّقت «سلامة»</span>
  <h1>حقيقي ولا <em>ذكاء اصطناعي</em>؟</h1>
  <p>دليل الأمان: 5 اختبارات بتكشف فيها الذكاء الاصطناعي من الإنسان، بأي اتصال فيديو أو صوت أو حتى محادثة كتابة. ابعته لأهلك وأصحابك.</p>
- <ul class="toc"><li><a href="#story"><b>١</b>القصة الحقيقية</a></li><li><a href="#tests"><b>٢</b>الاختبارات الخمسة</a></li><li><a href="#more"><b>٣</b>الصوت والكتابة</a></li><li><a href="#course"><b>★</b>الكورس</a></li></ul>
+ <ul class="toc"><li><a href="#story"><b>١</b>القصة الحقيقية</a></li><li><a href="#tests"><b>٢</b>الاختبارات الخمسة</a></li><li><a href="#more"><b>٣</b>الصوت والكتابة</a></li></ul>
 </header>
 
 <section class="sec" id="story">
@@ -202,30 +207,7 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
  <p class="src">المصادر: <a href="https://www.kaspersky.com/blog/how-to-recognize-a-deepfake/" target="_blank" rel="noopener">Kaspersky</a> · <a href="https://fortune.com/2022/09/03/live-deepfakes-detect-methods-zoom-fraud/" target="_blank" rel="noopener">Fortune: live deepfakes</a> · <a href="https://www.ic3.gov/PSA/2024/PSA241203" target="_blank" rel="noopener">FBI IC3</a> · <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" target="_blank" rel="noopener">Fortune: Arup</a></p>
 </section>
 
-<section class="course" id="course" aria-label="كورس الذكاء الاصطناعي">
- <div class="cin">
-  <span class="ey">كورس من المستقبل</span>
-  <h2>إنشاء المحتوى المرئي <em>بالذكاء الاصطناعي</em></h2>
-  <p>هالملف حبة من اللي منشتغله بالكورس. من الفكرة للإعلان، بعقل فنان مو بكبسة زر: صور ثابتة وفيديو وحركة كاميرا وصوت، بإشراف الأستاذ عمر غالب.</p>
-  <dl class="facts">
-   <div><dt>المدة</dt><dd>12 درس · كل درس 60 لـ 90 دقيقة</dd></div>
-   <div><dt>طريقة الحضور</dt><dd>أونلاين مباشر وتفاعلي</dd></div>
-   <div><dt>تاريخ البدء</dt><dd>بيتحدد قريباً</dd></div>
-   <div><dt>المقاعد</dt><dd>محدودة، ولكل مشروع متابعة فردية</dd></div>
-  </dl>
-  <div class="cta">
-   <a class="btn wa" href="https://wa.me/905364886676?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%85%D8%B1%D8%8C%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%85%D9%84%D9%81%20%C2%AB%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%86%C2%BB%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%A7%D9%84%D8%AD%D8%AC%D8%B2." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>للحجز والاستفسار: تواصل معنا</a>
-   <a class="btn ghost" href="../ai-course/">تفاصيل الكورس كاملة</a>
-  </div>
-  <small>واتساب: <span dir="ltr">+90 536 488 66 76</span></small>
- </div>
- <div class="gal">
-  <img src="../ai-course/img/w1.jpg" alt="فكرة بتقنع قبل ما تعجب" loading="lazy">
-  <img src="../ai-course/img/w2.jpg" alt="إعلان منتج بهوية ثابتة" loading="lazy">
-  <img src="../ai-course/img/w3.jpg" alt="أنماط إنتاج متعددة" loading="lazy">
-  <img src="../ai-course/img/w4.jpg" alt="من صورة ثابتة لفيديو" loading="lazy">
- </div>
-</section>
+<aside class="mini" id="course"><img src="../shared/rafeka-logo.png" alt="" class="ml"><p>هالملف جزء صغير من اللي منشتغله بكورس «إنشاء المحتوى المرئي بالذكاء الاصطناعي». <a href="../ai-course/">شو بالكورس؟</a> · <a href="https://wa.me/905364886676?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%85%D8%B1%D8%8C%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%85%D9%84%D9%81%20%C2%AB%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%86%C2%BB%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A." target="_blank" rel="noopener">للحجز تواصل معنا</a></p></aside>
 
 <section class="author" aria-label="عن عمر غالب">
   <img class="mk" src="../shared/mark-red.png" alt="">

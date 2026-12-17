@@ -142,6 +142,11 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 .tbl th{font-size:13.5px;color:var(--muted);font-weight:700}
 .tbl tr:last-child td{border-bottom:0}
 /* course block: night colours in both themes */
+.mini{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:18px;margin-top:-20px}
+.mini p{margin:0;font-size:14px;color:var(--muted);line-height:1.8}
+.mini a{color:var(--ink);font-weight:700;text-decoration-color:var(--red);text-underline-offset:3px}
+.mini .ml{width:44px;flex:none;filter:invert(1) brightness(.2);opacity:.6}
+@media (prefers-color-scheme:dark){.mini .ml{filter:none}}
 .course{background:var(--night);color:var(--nightink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
 .course .cin{padding:30px max(20px,5%) 26px;display:flex;flex-direction:column;gap:16px}
 .course .ey{font-size:13px;letter-spacing:.14em;color:var(--brand);font-weight:700}

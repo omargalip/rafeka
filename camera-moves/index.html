@@ -142,6 +142,11 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 .tbl th{font-size:13.5px;color:var(--muted);font-weight:700}
 .tbl tr:last-child td{border-bottom:0}
 /* course block: night colours in both themes */
+.mini{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:18px;margin-top:-20px}
+.mini p{margin:0;font-size:14px;color:var(--muted);line-height:1.8}
+.mini a{color:var(--ink);font-weight:700;text-decoration-color:var(--red);text-underline-offset:3px}
+.mini .ml{width:44px;flex:none;filter:invert(1) brightness(.2);opacity:.6}
+@media (prefers-color-scheme:dark){.mini .ml{filter:none}}
 .course{background:var(--night);color:var(--nightink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
 .course .cin{padding:30px max(20px,5%) 26px;display:flex;flex-direction:column;gap:16px}
 .course .ey{font-size:13px;letter-spacing:.14em;color:var(--brand);font-weight:700}
@@ -166,6 +171,30 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 @media (max-width:620px){.cards{grid-template-columns:1fr}.course .gal{grid-template-columns:repeat(2,1fr)}.btn{width:100%}}
 
 
+.viz{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.viz figure{margin:0;border-radius:12px;overflow:hidden;background:#120b0a;position:relative;min-width:0}
+.viz .dia{background:var(--code);border:1px solid var(--line)}
+.viz svg{display:block;width:100%;height:100%}
+.viz .frame svg{aspect-ratio:16/9;height:auto}
+.viz .frame{align-self:start}
+.viz .lbl{position:absolute;inset:auto 0 0 0;font-size:11px;padding:3px 7px;color:var(--muted);text-align:center}
+.viz .frame .lbl{color:rgba(255,255,255,.75);background:linear-gradient(transparent,rgba(0,0,0,.6));text-align:right}
+.viz .L-top{display:none}
+.viz .L-door{display:none}
+.mv-11 .viz .L-door{display:inline}
+.viz .cam,.viz .L-bg,.viz .L-mid,.viz .L-sub,.viz .L-fg,.viz .L-top{transform-box:view-box}
+.dp{fill:none;stroke:#E00000;stroke-width:2;stroke-dasharray:4 4;opacity:.75}
+.dc{fill:#E00000}
+.ds{fill:var(--ink)}
+.dsl{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.dg{fill:none;stroke:var(--muted);stroke-width:2}
+.dl{fill:none;stroke:#E00000;stroke-width:1.5;opacity:.55}
+.dt{font-size:10px;fill:var(--muted);font-family:var(--body)}
+.why{margin:0;font-size:15.5px;line-height:1.75}
+.use{margin:0;font-size:14px;color:var(--muted)}
+.use b{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.viz *{animation:none!important}}
+.mv-1 .cam{animation:pushin 6s ease-in-out infinite alternate;transform-origin:160px 116px}@keyframes pushin{to{transform:scale(1.75)}}.mv-2 .cam{animation:pullback 6s ease-in-out infinite alternate;transform-origin:160px 116px;transform:scale(1.9)}@keyframes pullback{to{transform:scale(1)}}.mv-3 .L-bg{animation:orbA 7s ease-in-out infinite alternate}.mv-3 .L-mid{animation:orbB 7s ease-in-out infinite alternate}.mv-3 .L-fg{animation:orbC 7s ease-in-out infinite alternate}.mv-3 .L-sub{animation:orbS 7s ease-in-out infinite alternate;transform-origin:160px 130px}@keyframes orbA{from{transform:translateX(50px)}to{transform:translateX(-50px)}}@keyframes orbB{from{transform:translateX(90px)}to{transform:translateX(-90px)}}@keyframes orbC{from{transform:translateX(-160px)}to{transform:translateX(160px)}}@keyframes orbS{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}.mv-4 .cam{animation:shake 1.6s linear infinite;transform-origin:160px 100px}@keyframes shake{0%{transform:translate(0,0) rotate(0) scale(1.08)}15%{transform:translate(-3px,2px) rotate(-.8deg) scale(1.08)}30%{transform:translate(3px,-2px) rotate(.6deg) scale(1.08)}45%{transform:translate(-2px,-3px) rotate(-.4deg) scale(1.08)}60%{transform:translate(4px,2px) rotate(.9deg) scale(1.08)}75%{transform:translate(-3px,1px) rotate(-.6deg) scale(1.08)}100%{transform:translate(0,0) rotate(0) scale(1.08)}}.mv-5 .cam{animation:craneup 6s ease-in-out infinite alternate;transform-origin:160px 150px;transform:translateY(-70px) scale(1.9)}@keyframes craneup{to{transform:translateY(18px) scale(.95)}}.mv-6 .cam{animation:cranedown 6s ease-in-out infinite alternate;transform-origin:160px 150px;transform:translateY(110px) scale(1.1)}@keyframes cranedown{to{transform:translateY(-55px) scale(1.7)}}.mv-7 .cam{animation:lowpush 6s ease-in-out infinite alternate;transform-origin:160px 178px;transform:translateY(-14px)}.mv-7 .L-sub{transform:scaleY(1.25);transform-origin:160px 151px}.mv-7 .L-mid{transform:scaleY(1.1);transform-origin:160px 150px}@keyframes lowpush{to{transform:translateY(-14px) scale(1.5)}}.mv-8 .cam{display:none}.mv-8 .L-top{display:inline;animation:topdown 8s ease-in-out infinite alternate;transform-origin:160px 90px}@keyframes topdown{from{transform:scale(1.6) rotate(0)}to{transform:scale(1) rotate(25deg)}}.mv-9 .L-bg{animation:trkA 5s linear infinite;transform-origin:160px 110px}.mv-9 .L-mid{animation:trkB 5s linear infinite;transform-origin:160px 150px}.mv-9 .L-sub{transform:translateY(16px) scale(1.5);transform-origin:160px 151px}.mv-9 .L-sub circle{fill:#2a1a18}.mv-9 .L-sub path{fill:#2a1a18}@keyframes trkA{from{transform:scale(1)}to{transform:scale(1.12)}}@keyframes trkB{from{transform:scale(1)}to{transform:scale(1.45)}}.mv-10 .L-bg{animation:dz1 5s ease-in-out infinite alternate;transform-origin:160px 110px}.mv-10 .L-mid{animation:dz2 5s ease-in-out infinite alternate;transform-origin:160px 150px}@keyframes dz1{to{transform:scale(1.9)}}@keyframes dz2{to{transform:scale(1.45)}}.mv-11 .cam{animation:whip 4s ease-in-out infinite}@keyframes whip{0%,35%{transform:translateX(0);filter:none}45%{filter:blur(6px)}50%{transform:translateX(-310px);filter:blur(8px)}58%,85%{transform:translateX(-310px);filter:none}100%{transform:translateX(0)}}.mv-12 .L-bg circle{animation:breath 4s ease-in-out infinite alternate}@keyframes breath{to{opacity:.55}}.mv-13 .cam{animation:fpv 3.2s cubic-bezier(.6,0,.4,1) infinite;transform-origin:160px 150px}@keyframes fpv{0%{transform:translateY(-60px) scale(1) rotate(-7deg)}70%{transform:translateY(40px) scale(2.6) rotate(5deg)}100%{transform:translateY(40px) scale(2.6) rotate(5deg);opacity:.0}}.mv-14 .L-fg circle{animation:rf1 5s ease-in-out infinite alternate}.mv-14 .L-sub,.mv-14 .L-mid,.mv-14 .L-bg{animation:rf2 5s ease-in-out infinite alternate}.mv-14 .L-fg{transform:translate(70px,-40px) scale(1.9);transform-origin:44px 164px}.mv-14 .L-fg path{display:none}@keyframes rf1{0%,30%{filter:none}70%,100%{filter:blur(5px)}}@keyframes rf2{0%,30%{filter:blur(4px)}70%,100%{filter:none}}
 </style></head><body>
 <main class="wrap">
 
@@ -173,7 +202,7 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
  <span class="eyebrow">ملف مجاني من عمر غالب · علّقت «حركة»</span>
  <h1>الإحساس بيجي من <em>حركة الكاميرا</em></h1>
  <p>لا تكتب «سينمائي» وتستنى النتيجة. هون 14 حركة كاميرا، كل وحدة مع الإحساس اللي بتعطيه وبرومبت جاهز تنسخه وتجرّبه على أداة الفيديو اللي بتحبها.</p>
- <ul class="toc"><li><a href="#rule"><b>١</b>القاعدة الذهبية</a></li><li><a href="#moves"><b>٢</b>الحركات الـ14</a></li><li><a href="#mistakes"><b>٣</b>الأغلاط</a></li><li><a href="#course"><b>★</b>الكورس</a></li></ul>
+ <ul class="toc"><li><a href="#rule"><b>١</b>القاعدة الذهبية</a></li><li><a href="#moves"><b>٢</b>الحركات الـ14</a></li><li><a href="#mistakes"><b>٣</b>الأغلاط</a></li></ul>
 </header>
 
 <section class="sec" id="rule">
@@ -186,21 +215,595 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 
 <section class="sec" id="moves">
  <div class="rh"><span class="num">٢</span><div><h2>14 حركة و14 إحساس</h2><p class="en">CAMERA MOVES</p></div></div>
- <p class="lead2">اختار الإحساس أول شي، بعدين خود الحركة تبعه. غيّر الشخص والمكان والإضاءة حسب مشهدك، وخلّي الحركة بالأول.</p>
- <div class="cards"><article class="card"><div class="top"><span class="n">1</span><div><p class="feel">بدك توتر وتركيز؟</p><h3>قرّب ببطء<span class="en2">Slow push in</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Slow push in on a man sitting alone at a kitchen table, single warm lamp, deep shadows</pre></div></article><article class="card"><div class="top"><span class="n">2</span><div><p class="feel">بدك وحدة وفراغ؟</p><h3>ابعد ببطء لورا<span class="en2">Slow pull back</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Slow pull back from a woman standing in an empty train station, cold blue night light</pre></div></article><article class="card"><div class="top"><span class="n">3</span><div><p class="feel">بدك فخامة؟</p><h3>لفّ بهدوء حوالين المنتج<span class="en2">Slow orbit</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Slow orbit around a black perfume bottle on dark marble, soft golden rim light</pre></div></article><article class="card"><div class="top"><span class="n">4</span><div><p class="feel">بدك فوضى وأدرينالين؟</p><h3>كاميرا محمولة باليد<span class="en2">Handheld</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Handheld camera following a runner through a crowded night market, neon light, rain</pre></div></article><article class="card"><div class="top"><span class="n">5</span><div><p class="feel">بدك عظمة وبداية حكاية؟</p><h3>ارفع الكاميرا لفوق<span class="en2">Crane up</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Crane up from a lone traveler to reveal a vast desert at sunrise, warm haze</pre></div></article><article class="card"><div class="top"><span class="n">6</span><div><p class="feel">بدك نهاية وهبوط؟</p><h3>نزّل الكاميرا لتحت<span class="en2">Crane down</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Crane down from a city skyline to a man closing his shop at dusk, amber streetlights</pre></div></article><article class="card"><div class="top"><span class="n">7</span><div><p class="feel">بدك قوة وهيبة؟</p><h3>من تحت لفوق<span class="en2">Low angle push in</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Low angle push in on a businessman standing on a rooftop, overcast sky, strong wind</pre></div></article><article class="card"><div class="top"><span class="n">8</span><div><p class="feel">بدك ضعف ومراقبة؟</p><h3>من فوق عمودي<span class="en2">Top-down overhead</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Top-down overhead shot of a child sitting on a huge empty floor, soft daylight</pre></div></article><article class="card"><div class="top"><span class="n">9</span><div><p class="feel">بدك رحلة ومرافقة؟</p><h3>لاحقه من ورا<span class="en2">Tracking shot from behind</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Tracking shot from behind a girl walking into a foggy forest, morning light</pre></div></article><article class="card"><div class="top"><span class="n">10</span><div><p class="feel">بدك صدمة ودوار؟</p><h3>زوم دوّار<span class="en2">Dolly zoom</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Dolly zoom on a man realizing a mistake in a narrow hallway, flickering light</pre></div></article><article class="card"><div class="top"><span class="n">11</span><div><p class="feel">بدك مفاجأة وطاقة؟</p><h3>التفاتة سريعة<span class="en2">Whip pan</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Whip pan to a door bursting open in a dark warehouse, dust in the light beams</pre></div></article><article class="card"><div class="top"><span class="n">12</span><div><p class="feel">بدك هدوء وتأمل؟</p><h3>كاميرا ثابتة<span class="en2">Static locked-off shot</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Static locked-off shot of an old man reading by a window, soft afternoon light</pre></div></article><article class="card"><div class="top"><span class="n">13</span><div><p class="feel">بدك اندفاع وحماس؟</p><h3>درون سريع<span class="en2">FPV drone dive</span></h3></div></div>
-<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">FPV drone dive down a waterfall into a green canyon, bright midday sun</pre></div></article><article class="card"><div class="top"><span class="n">14</span><div><p class="feel">بدك نقل الانتباه؟</p><h3>تبديل التركيز<span class="en2">Rack focus</span></h3></div></div>
+ <p class="lead2">بكل كرت: المربع الصغير بيورجيك مسار الكاميرا، والكبير شو بتشوف الكاميرا وهي ماشية. اختار الإحساس أول شي، بعدين خود الحركة تبعه. غيّر الشخص والمكان والإضاءة حسب مشهدك، وخلّي الحركة بالأول.</p>
+ <div class="cards"><article class="card mv-1"><div class="top"><span class="n">1</span><div><p class="feel">بدك توتر وتركيز؟</p><h3>قرّب ببطء<span class="en2">Slow push in</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><circle cx="60" cy="40" r="9" class="ds"/><path d="M60 108 L60 66" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="4s" repeatCount="indefinite" path="M60 108 L60 66" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">لما الكاميرا تقرّب، المسافة بينك وبين الشخصية بتصغر، فبتحس إنك محصور معها وإنه في شي رح يصير.</p><p class="use"><b>استعملها لـ:</b> لحظة قرار، اعتراف، كشف منتج</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Slow push in on a man sitting alone at a kitchen table, single warm lamp, deep shadows</pre></div></article><article class="card mv-2"><div class="top"><span class="n">2</span><div><p class="feel">بدك وحدة وفراغ؟</p><h3>ابعد ببطء لورا<span class="en2">Slow pull back</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><circle cx="60" cy="40" r="9" class="ds"/><path d="M60 64 L60 108" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="4s" repeatCount="indefinite" path="M60 64 L60 108" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">الكاميرا بتبعد والفراغ حوالين الشخصية بيكبر، فبتبيّن صغيرة ولحالها بعالم كبير.</p><p class="use"><b>استعملها لـ:</b> نهاية حزينة، وحدة، خاتمة فيديو</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Slow pull back from a woman standing in an empty train station, cold blue night light</pre></div></article><article class="card mv-3"><div class="top"><span class="n">3</span><div><p class="feel">بدك فخامة؟</p><h3>لفّ بهدوء حوالين المنتج<span class="en2">Slow orbit</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><circle cx="60" cy="40" r="9" class="ds"/><circle cx="60" cy="40" r="34" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="6s" repeatCount="indefinite" path="M60 74 A34 34 0 1 1 60.1 74"/></g></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">الدوران البطيء بيعرض الشي من كل الزوايا، متل ما بتتأمل جوهرة بإيدك.</p><p class="use"><b>استعملها لـ:</b> منتجات فخمة، عطور، ساعات، كشف شخصية مهمة</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Slow orbit around a black perfume bottle on dark marble, soft golden rim light</pre></div></article><article class="card mv-4"><div class="top"><span class="n">4</span><div><p class="feel">بدك فوضى وأدرينالين؟</p><h3>كاميرا محمولة باليد<span class="en2">Handheld</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><circle cx="60" cy="40" r="9" class="ds"/><path d="M60 100 l-5 -4 l7 -3 l-6 -5 l5 -4 l-4 -6" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="1.4s" repeatCount="indefinite" path="M60 100 l-5 -4 l7 -3 l-6 -5 l5 -4 l-4 -6" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">الاهتزاز الخفيف بيحسسك إنك جوّا الحدث وعم تركض معه، مو متفرج من بعيد.</p><p class="use"><b>استعملها لـ:</b> مطاردة، رياضة، فوضى، محتوى UGC</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Handheld camera following a runner through a crowded night market, neon light, rain</pre></div></article><article class="card mv-5"><div class="top"><span class="n">5</span><div><p class="feel">بدك عظمة وبداية حكاية؟</p><h3>ارفع الكاميرا لفوق<span class="en2">Crane up</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><path d="M8 104H112" class="dg"/><path d="M84 104v-26" class="dsl"/><circle cx="84" cy="72" r="6" class="ds"/><path d="M28 96 C28 70 28 40 30 16" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="4s" repeatCount="indefinite" path="M28 96 C28 70 28 40 30 16" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></svg><span class="lbl">من الجنب</span></figure>
+</div>
+<p class="why">الكاميرا بتطلع لفوق وبتكشف المكان كله حوالين الشخصية، فبيكبر العالم قدامك.</p><p class="use"><b>استعملها لـ:</b> بداية فيلم، كشف مدينة أو طبيعة</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Crane up from a lone traveler to reveal a vast desert at sunrise, warm haze</pre></div></article><article class="card mv-6"><div class="top"><span class="n">6</span><div><p class="feel">بدك نهاية وهبوط؟</p><h3>نزّل الكاميرا لتحت<span class="en2">Crane down</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><path d="M8 104H112" class="dg"/><path d="M84 104v-26" class="dsl"/><circle cx="84" cy="72" r="6" class="ds"/><path d="M30 16 C28 40 28 70 28 92" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="4s" repeatCount="indefinite" path="M30 16 C28 40 28 70 28 92" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></svg><span class="lbl">من الجنب</span></figure>
+</div>
+<p class="why">بتنزل من العالم الكبير لتفصيل صغير، فبتحس إنه الحكاية عم تخلص أو عم تفوت لعالم شخص.</p><p class="use"><b>استعملها لـ:</b> نهايات، الدخول على شخصية</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Crane down from a city skyline to a man closing his shop at dusk, amber streetlights</pre></div></article><article class="card mv-7"><div class="top"><span class="n">7</span><div><p class="feel">بدك قوة وهيبة؟</p><h3>من تحت لفوق<span class="en2">Low angle push in</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><path d="M8 104H112" class="dg"/><path d="M84 104v-26" class="dsl"/><circle cx="84" cy="72" r="6" class="ds"/><path d="M30 100 L82 70" class="dl"/><path d="M14 100 L46 100" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="4s" repeatCount="indefinite" path="M14 100 L46 100" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></svg><span class="lbl">من الجنب</span></figure>
+</div>
+<p class="why">لما تشوف الشخص من تحت بيبيّن أطول وأقوى منك، وبتحس إنك قدام شي أكبر منك.</p><p class="use"><b>استعملها لـ:</b> قادة، أبطال، براندات بدها هيبة</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Low angle push in on a businessman standing on a rooftop, overcast sky, strong wind</pre></div></article><article class="card mv-8"><div class="top"><span class="n">8</span><div><p class="feel">بدك ضعف ومراقبة؟</p><h3>من فوق عمودي<span class="en2">Top-down overhead</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><path d="M8 104H112" class="dg"/><ellipse cx="60" cy="102" rx="14" ry="3" class="ds"/><path d="M60 22 L60 96" class="dl"/><path d="M60 14 L60 30" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="4s" repeatCount="indefinite" path="M60 14 L60 30" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></svg><span class="lbl">من الجنب</span></figure>
+</div>
+<p class="why">من فوق، الشخص بيبيّن صغير ومكشوف، وكأنه في حدا عم يراقبه.</p><p class="use"><b>استعملها لـ:</b> وحدة، ضياع، تصوير منتجات Flat lay</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Top-down overhead shot of a child sitting on a huge empty floor, soft daylight</pre></div></article><article class="card mv-9"><div class="top"><span class="n">9</span><div><p class="feel">بدك رحلة ومرافقة؟</p><h3>لاحقه من ورا<span class="en2">Tracking shot from behind</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><g><circle r="8" class="ds"/><animateMotion dur="4s" repeatCount="indefinite" path="M60 76 L60 14"/></g><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="4s" repeatCount="indefinite" path="M60 112 L60 50"/></g><path d="M60 112 L60 14" class="dp"/></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">بتمشي ورا الشخصية وبتشوف اللي هي شايفته بنفس اللحظة، فبتصير رفيقها بالرحلة.</p><p class="use"><b>استعملها لـ:</b> دخول لمكان جديد، رحلة، فلوغ</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Tracking shot from behind a girl walking into a foggy forest, morning light</pre></div></article><article class="card mv-10"><div class="top"><span class="n">10</span><div><p class="feel">بدك صدمة ودوار؟</p><h3>زوم دوّار<span class="en2">Dolly zoom</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><circle cx="60" cy="40" r="9" class="ds"/><path d="M60 52 L36 12 M60 52 L84 12" class="dl"/><path d="M60 70 L60 108" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="4s" repeatCount="indefinite" path="M60 70 L60 108" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g><text x="96" y="98" class="dt">زوم</text><text x="96" y="110" class="dt">لقدّام</text></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">الشخص بيضل بنفس الحجم والخلفية بتتمدد حواليه، فبيصير دوار بالراس متل لحظة صدمة.</p><p class="use"><b>استعملها لـ:</b> صدمة، إدراك مفاجئ، رعب</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Dolly zoom on a man realizing a mistake in a narrow hallway, flickering light</pre></div></article><article class="card mv-11"><div class="top"><span class="n">11</span><div><p class="feel">بدك مفاجأة وطاقة؟</p><h3>التفاتة سريعة<span class="en2">Whip pan</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><circle cx="20" cy="40" r="7" class="ds"/><rect x="92" y="32" width="14" height="16" rx="2" fill="#E00000"/><g transform="translate(60 90)"><path d="M-40 -50 A64 64 0 0 1 40 -50" class="dp" transform="translate(0 0)"/><g><path d="M0 0 L-30 -50 M0 0 L-12 -56" class="dl"/><animateTransform attributeName="transform" type="rotate" values="0;0;62;62;0" keyTimes="0;.35;.5;.85;1" dur="4s" repeatCount="indefinite"/></g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/></g></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">التفاتة سريعة لدرجة إنها بتغبّش الصورة، وبتنقلك فجأة لشي جديد.</p><p class="use"><b>استعملها لـ:</b> انتقالات، مفاجآت، كوميديا</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Whip pan to a door bursting open in a dark warehouse, dust in the light beams</pre></div></article><article class="card mv-12"><div class="top"><span class="n">12</span><div><p class="feel">بدك هدوء وتأمل؟</p><h3>كاميرا ثابتة<span class="en2">Static locked-off shot</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><circle cx="60" cy="40" r="9" class="ds"/><path d="M60 92 L60 52" class="dl"/><circle cx="60" cy="98" r="7" class="dc"/><circle cx="60" cy="98" r="2.5" fill="#fff"/><text x="78" y="102" class="dt">ثابتة</text></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">الكاميرا ما بتتحرك أبداً، فالعين بترتاح وبتركّز على التفاصيل الصغيرة والتمثيل.</p><p class="use"><b>استعملها لـ:</b> لحظات هادية، حوارات، مشاهد تأمل</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Static locked-off shot of an old man reading by a window, soft afternoon light</pre></div></article><article class="card mv-13"><div class="top"><span class="n">13</span><div><p class="feel">بدك اندفاع وحماس؟</p><h3>درون سريع<span class="en2">FPV drone dive</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><path d="M8 104 H44 L56 70 H112" class="dg"/><path d="M14 14 C50 14 70 50 96 96" class="dp"/><g><circle r="7" class="dc"/><circle r="2.5" fill="#fff"/><animateMotion dur="3.2s" repeatCount="indefinite" path="M14 14 C50 14 70 50 96 96" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></g></svg><span class="lbl">من الجنب</span></figure>
+</div>
+<p class="why">درون صغير بيطير بسرعة وبيغطس، فبتحس بالأدرينالين متل لعبة أو قطار ملاهي.</p><p class="use"><b>استعملها لـ:</b> إعلانات رياضة، طبيعة، أماكن ضخمة</p>
+<div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">FPV drone dive down a waterfall into a green canyon, bright midday sun</pre></div></article><article class="card mv-14"><div class="top"><span class="n">14</span><div><p class="feel">بدك نقل الانتباه؟</p><h3>تبديل التركيز<span class="en2">Rack focus</span></h3></div></div>
+<div class="viz" aria-hidden="true">
+<figure class="frame"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0f0e"/><stop offset=".65" stop-color="#3a1512"/><stop offset="1" stop-color="#140c0b"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#ff3b2f" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="cam">
+ <g class="L-bg">
+  <rect x="-200" y="-200" width="720" height="580" fill="url(#sky)"/>
+  <circle cx="232" cy="58" r="46" fill="url(#glow)"/>
+  <circle cx="232" cy="58" r="17" fill="#E00000"/>
+  <path d="M-200 130 L-40 92 L40 118 L120 84 L210 116 L300 88 L380 112 L520 96 L520 380 L-200 380Z" fill="#2a1311"/>
+ </g>
+ <g class="L-mid">
+  <path d="M-120 150 v-34 h22 v-14 h16 v22 h20 v-40 h26 v52 h18 v-24 h20 v38 Z M232 150 v-30 h18 v-22 h24 v36 h16 v-48 h22 v64 h20 v-26 h20 v30Z" fill="#1a0d0c"/>
+  <rect x="-200" y="148" width="720" height="240" fill="#0f0908"/>
+  <path d="M-200 150 H520" stroke="#3a1a17" stroke-width="1"/>
+ </g>
+ <g class="L-sub">
+  <circle cx="160" cy="104" r="8.5" fill="#F4EFEC"/>
+  <path d="M146 150 C146 128 150 116 160 116 C170 116 174 128 174 150 Z" fill="#F4EFEC"/>
+  <ellipse cx="160" cy="151" rx="20" ry="3" fill="#000" opacity=".5"/>
+ </g>
+ <g class="L-door"><rect x="452" y="92" width="34" height="58" rx="2" fill="#E00000"/><rect x="458" y="98" width="22" height="46" fill="#ff6a5f"/></g>
+ <g class="L-fg">
+  <circle cx="44" cy="164" r="22" fill="none" stroke="#E9C46A" stroke-width="5"/>
+  <path d="M-10 180 Q30 140 70 186Z M270 186 Q300 150 340 182Z" fill="#070505"/>
+ </g>
+</g>
+<g class="L-top">
+ <rect width="320" height="180" fill="#1a1110"/>
+ <path d="M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2c1d1b" stroke-width="1"/>
+ <circle cx="160" cy="90" r="9" fill="#F4EFEC"/><ellipse cx="160" cy="98" rx="14" ry="7" fill="#F4EFEC" opacity=".85"/>
+</g>
+<g class="hud" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+ <path d="M12 26V12H26M294 12H308V26M308 154V168H294M26 168H12V154"/>
+ <circle cx="24" cy="24" r="0"/>
+</g>
+<g class="hud"><circle cx="283" cy="20" r="3.5" fill="#E00000"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="276" y="23.5" font-size="9" fill="#fff" text-anchor="end" font-family="sans-serif" opacity=".8">REC</text></g></svg><span class="lbl">شو بتشوف الكاميرا</span></figure>
+<figure class="dia"><svg viewBox="0 0 120 120"><circle cx="60" cy="28" r="9" class="ds"/><circle cx="42" cy="70" r="6" fill="none" stroke="#E9C46A" stroke-width="3"/><circle cx="60" cy="104" r="7" class="dc"/><circle cx="60" cy="104" r="2.5" fill="#fff"/><g><path d="M30 0 H70" stroke="#E00000" stroke-width="2.5" stroke-dasharray="4 3"/><animateTransform attributeName="transform" type="translate" values="0 70;0 70;0 28;0 28;0 70" keyTimes="0;.3;.5;.8;1" dur="5s" repeatCount="indefinite"/></g><text x="74" y="74" class="dt">فوكس</text></svg><span class="lbl">من فوق</span></figure>
+</div>
+<p class="why">التركيز بينتقل من شي قريب لشي بعيد، فبتسحب عين المشاهد من غير ما تقطع المشهد.</p><p class="use"><b>استعملها لـ:</b> علاقة بين شيئين، تفصيل مهم، كشف</p>
 <div class="prompt"><div class="bar"><span>برومبت جاهز</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Rack focus from a ring on the table to a woman crying in the background, dim room</pre></div></article></div>
 </section>
 
@@ -215,30 +818,7 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
  <p class="warn"><b>ملاحظة</b>البرومبتات بتشتغل على أغلب أدوات الفيديو، متل Veo وKling وSeedance وHiggsfield، بس النتيجة بتختلف من أداة لأداة. جرّب الحركة نفسها على أكتر من أداة وقارن.</p>
 </section>
 
-<section class="course" id="course" aria-label="كورس الذكاء الاصطناعي">
- <div class="cin">
-  <span class="ey">كورس من المستقبل</span>
-  <h2>إنشاء المحتوى المرئي <em>بالذكاء الاصطناعي</em></h2>
-  <p>هالملف حبة من اللي منشتغله بالكورس. من الفكرة للإعلان، بعقل فنان مو بكبسة زر: صور ثابتة وفيديو وحركة كاميرا وصوت، بإشراف الأستاذ عمر غالب.</p>
-  <dl class="facts">
-   <div><dt>المدة</dt><dd>12 درس · كل درس 60 لـ 90 دقيقة</dd></div>
-   <div><dt>طريقة الحضور</dt><dd>أونلاين مباشر وتفاعلي</dd></div>
-   <div><dt>تاريخ البدء</dt><dd>بيتحدد قريباً</dd></div>
-   <div><dt>المقاعد</dt><dd>محدودة، ولكل مشروع متابعة فردية</dd></div>
-  </dl>
-  <div class="cta">
-   <a class="btn wa" href="https://wa.me/905364886676?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%85%D8%B1%D8%8C%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%85%D9%84%D9%81%20%C2%AB%D8%AD%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7%C2%BB%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%A7%D9%84%D8%AD%D8%AC%D8%B2." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>للحجز والاستفسار: تواصل معنا</a>
-   <a class="btn ghost" href="../ai-course/">تفاصيل الكورس كاملة</a>
-  </div>
-  <small>واتساب: <span dir="ltr">+90 536 488 66 76</span></small>
- </div>
- <div class="gal">
-  <img src="../ai-course/img/w1.jpg" alt="فكرة بتقنع قبل ما تعجب" loading="lazy">
-  <img src="../ai-course/img/w2.jpg" alt="إعلان منتج بهوية ثابتة" loading="lazy">
-  <img src="../ai-course/img/w3.jpg" alt="أنماط إنتاج متعددة" loading="lazy">
-  <img src="../ai-course/img/w4.jpg" alt="من صورة ثابتة لفيديو" loading="lazy">
- </div>
-</section>
+<aside class="mini" id="course"><img src="../shared/rafeka-logo.png" alt="" class="ml"><p>هالملف جزء صغير من اللي منشتغله بكورس «إنشاء المحتوى المرئي بالذكاء الاصطناعي». <a href="../ai-course/">شو بالكورس؟</a> · <a href="https://wa.me/905364886676?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%85%D8%B1%D8%8C%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%85%D9%84%D9%81%20%C2%AB%D8%AD%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7%C2%BB%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A." target="_blank" rel="noopener">للحجز تواصل معنا</a></p></aside>
 
 <section class="author" aria-label="عن عمر غالب">
   <img class="mk" src="../shared/mark-red.png" alt="">
