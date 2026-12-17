@@ -1,0 +1,256 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حقيقي ولا ذكاء اصطناعي؟ · 5 اختبارات أمان</title>
+<meta name="description" content="دليل الأمان: 5 اختبارات تكشف فيها الديب فيك بأي اتصال فيديو أو صوت أو كتابة. ملف مجاني من عمر غالب.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="عمر غالب · RAFEKA">
+<meta property="og:title" content="حقيقي ولا ذكاء اصطناعي؟ · 5 اختبارات أمان"><meta property="og:description" content="دليل الأمان: 5 اختبارات تكشف فيها الديب فيك بأي اتصال فيديو أو صوت أو كتابة. ملف مجاني من عمر غالب.">
+<meta property="og:url" content="https://omargalip.github.io/rafeka/deepfake-test/"><meta property="og:image" content="https://omargalip.github.io/rafeka/deepfake-test/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../shared/rafcamel-800.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"RafCamel";src:url(../shared/rafcamel-800.woff) format("woff");font-weight:800;font-display:swap}
+@font-face{font-family:"RafCamel";src:url(../shared/rafcamel-700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"RafExpo";src:url(../shared/rafexpo-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"RafExpo";src:url(../shared/rafexpo-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"RafExpo";src:url(../shared/rafexpo-700.woff) format("woff");font-weight:700;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}
+:root{--bg:#EEEBE6;--paper:#FFFFFF;--ink:#16130F;--muted:#6E6760;--line:#D9D3CB;--red:#E00000;--redsoft:#FBE3E1;--good:#0F7A4A;--goodsoft:#E1F2E8;--code:#F6F3EF;
+ --night:#0E0C0B;--nightink:#F4F1EC;--nightmuted:#A39A90;--nightline:#2C2724;--brand:#E00000;
+ --display:"RafCamel","RafExpo",Tahoma,sans-serif;--body:"RafExpo",Tahoma,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151311;--paper:#1F1C19;--ink:#F2EEE8;--muted:#A79E94;--line:#36312C;--red:#FF4A3D;--redsoft:#3A1C19;--good:#4FD08F;--goodsoft:#16301F;--code:#191614;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151311;--paper:#1F1C19;--ink:#F2EEE8;--muted:#A79E94;--line:#36312C;--red:#FF4A3D;--redsoft:#3A1C19;--good:#4FD08F;--goodsoft:#16301F;--code:#191614;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px;display:flex;flex-direction:column;gap:56px}
+.hero{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-size:14px;color:var(--red);font-weight:700;letter-spacing:.02em}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,64px);line-height:1.2;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;padding:0;list-style:none}
+.toc a{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;background:var(--paper)}
+.toc a:hover,.toc a:focus-visible{border-color:var(--red);outline:none}
+.toc b{color:var(--red);font-family:var(--display)}
+.rule,.setup{display:flex;flex-direction:column;gap:20px;scroll-margin-top:16px}
+.rh{display:flex;gap:16px;align-items:center}
+.num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);font-weight:800;font-size:30px;display:grid;place-items:center;line-height:1}
+.rh h2,.setup h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,40px);margin:0;line-height:1.3}
+.en{margin:0;color:var(--muted);font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--body);direction:ltr;text-align:right}
+.lead{margin:0;font-size:20px;font-weight:500;max-width:60ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ex{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.ex .art{aspect-ratio:1/1;max-width:100%;display:grid;place-items:center;padding:10%;background:#FFFFFF;position:relative;overflow:hidden}
+.ex .art.full{padding:0}
+.ex .art.full>img{width:100%;height:100%;object-fit:cover;display:block}
+.ex .art.dk{background:#0E0C0B}
+figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:15px;border-top:1px solid var(--line);line-height:1.5}
+.tag{flex:none;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.in .tag{background:var(--redsoft);color:var(--red)}
+.out .tag{background:var(--goodsoft);color:var(--good)}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:3px}
+.prompt{background:var(--code);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.prompt .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);font-weight:700}
+.prompt pre{margin:0;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size:16px;line-height:1.85;color:var(--ink);min-width:0}
+.copy{font-family:var(--body);font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.copy:hover,.copy:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+.copy.ok{background:var(--good);border-color:var(--good);color:#fff}
+.notes{margin:0;display:grid;gap:10px}
+.notes div{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.notes dt{font-weight:700;font-size:15px;color:var(--muted)}
+.notes dd{margin:0;min-width:0}
+.notes .mis dt{color:var(--red)}
+.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sgrid article{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sgrid svg{width:56px;height:56px}
+.sgrid h3{margin:4px 0 0;font-family:var(--display);font-weight:700;font-size:21px;line-height:1.4}.sgrid p{margin:0;font-size:15px;color:var(--muted);line-height:1.7}
+.sgrid .ln{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.sgrid .ac{fill:var(--red)}.sgrid .lr{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.gold{margin:0;padding:14px 18px;border-radius:14px;background:var(--redsoft);color:var(--ink);font-weight:500}
+.gold b{color:var(--red)}
+/* Rafeka author card: stays in brand night colours in both themes */
+.author{position:relative;overflow:hidden;background:var(--night);color:var(--nightink);border-radius:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:420px;isolation:isolate}
+.author .ph{position:relative;min-height:320px}
+.author .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.author .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--night) 0%,rgba(14,12,11,0) 38%),linear-gradient(0deg,rgba(14,12,11,.85) 0%,rgba(14,12,11,0) 35%)}
+.author .mk{position:absolute;left:-6%;bottom:-14%;width:58%;opacity:.07;z-index:-1;pointer-events:none}
+.author .tx{display:flex;flex-direction:column;gap:14px;padding:36px 30px 30px;justify-content:center;min-width:0}
+.author .ey{font-size:13px;letter-spacing:.14em;color:var(--brand);font-weight:700}
+.author .nm{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,58px);line-height:1.15;margin:0}
+.author .role{margin:0;color:var(--nightmuted)}
+.author .bar{width:44px;height:4px;background:var(--brand);border-radius:2px}
+.author dl{margin:4px 0 0;display:grid;gap:0}
+.author dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--nightline)}
+.author dt{color:var(--nightmuted);font-size:14px}
+.author dd{margin:0;font-weight:700;direction:ltr;display:flex;gap:10px;align-items:center;white-space:nowrap;flex:none}
+.author dd a{color:var(--nightink);text-decoration:none}
+.author dd a:hover,.author dd a:focus-visible{color:var(--brand);outline:none}
+.author .copy{background:transparent;border-color:var(--nightline);color:var(--nightink);padding:3px 12px;font-size:13px}
+.author .copy.ok{background:var(--brand);border-color:var(--brand)}
+.author .lg{width:150px;margin-top:10px}
+@media (max-width:620px){.author{grid-template-columns:1fr}.author .ph{min-height:0;aspect-ratio:1/1}.author .ph::after{background:linear-gradient(0deg,var(--night) 0%,rgba(14,12,11,0) 45%)}.author .tx{padding:4px 22px 26px}}
+@media (max-width:520px){.notes div{grid-template-columns:1fr;gap:2px} body{font-size:16px} .lead{font-size:18px}.sgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.ex{transition:transform .2s} .ex:hover{transform:translateY(-2px)}}
+
+
+.lead2{margin:0;color:var(--muted)}
+.sec{display:flex;flex-direction:column;gap:20px;scroll-margin-top:16px}
+.sec>h2.plain{font-family:var(--display);font-weight:700;font-size:clamp(28px,5vw,38px);margin:0;line-height:1.3}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:0;list-style:none}
+.formula li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700}
+.formula li.k{background:var(--red);border-color:var(--red);color:#fff}
+.formula .plus{border:0;background:none;padding:0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .top{display:flex;gap:12px;align-items:center}
+.card .n{flex:none;font-family:var(--body)!important;width:38px;height:38px;border-radius:50%;background:var(--redsoft);color:var(--red);font-family:var(--display);font-weight:800;font-size:19px;display:grid;place-items:center;line-height:1}
+.card h3{margin:0;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.35}
+.card .feel{margin:0;color:var(--red);font-weight:700;font-size:15px}
+.card .en2{display:block;font-family:var(--body);color:var(--muted);font-size:13px;letter-spacing:.08em;direction:ltr;text-align:right;font-weight:500}
+.card p{margin:0;font-size:15.5px;line-height:1.75}
+.card .prompt pre{font-size:14.5px;direction:ltr;text-align:left;line-height:1.7;padding:12px 14px}
+.card .prompt .bar{padding:6px 8px 6px 12px}
+.prompt pre.ltr{direction:ltr;text-align:left}
+.vs{display:grid;gap:10px}
+.vs>div{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.vs b{font-size:14px;border-radius:999px;padding:2px 0;text-align:center}
+.vs .bad b{background:var(--redsoft);color:var(--red)}
+.vs .ok b{background:var(--goodsoft);color:var(--good)}
+.vs code{direction:ltr;display:block;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.6;word-break:break-word}
+.vs span{display:block;color:var(--muted);font-size:14.5px;margin-top:4px}
+.warn{margin:0;padding:14px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--red);display:grid;gap:6px}
+.warn b{color:var(--red)}
+.warn p{margin:0}
+.src{margin:0;font-size:14px;color:var(--muted);line-height:1.9}
+.src a{color:var(--muted)}
+.url{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--code);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 12px;min-width:0}
+.url code{direction:ltr;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere;min-width:0}
+.tag2{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--redsoft);color:var(--red);margin-inline-start:6px;vertical-align:middle}
+.story{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:8px}
+.story .big{font-family:var(--body);font-weight:700;font-size:clamp(36px,8vw,54px);color:var(--red);line-height:1.1;direction:ltr;text-align:right}
+.story p{margin:0}
+.five{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:f}
+.five li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:18px}
+.five li::before{content:counter(f);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);font-size:20px;display:grid;place-items:center}
+.five li span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.five li.star{border-color:var(--red);background:var(--redsoft)}
+.q{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.3;text-align:center;padding:26px 18px;border-radius:22px;background:var(--paper);border:1px solid var(--line)}
+.q em{font-style:normal;color:var(--red)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15.5px}
+.tbl th,.tbl td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:13.5px;color:var(--muted);font-weight:700}
+.tbl tr:last-child td{border-bottom:0}
+/* course block: night colours in both themes */
+.course{background:var(--night);color:var(--nightink);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.course .cin{padding:30px max(20px,5%) 26px;display:flex;flex-direction:column;gap:16px}
+.course .ey{font-size:13px;letter-spacing:.14em;color:var(--brand);font-weight:700}
+.course h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,6.4vw,48px);line-height:1.2;margin:0}
+.course h2 em{font-style:normal;color:var(--brand)}
+.course p{margin:0;color:var(--nightmuted)}
+.course .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0;border-top:1px solid var(--nightline)}
+.course .facts div{padding:11px 0;border-bottom:1px solid var(--nightline);display:flex;flex-direction:column;gap:2px}
+.course .facts div:nth-child(odd){padding-inline-end:12px}
+.course .facts dt{font-size:13px;color:var(--nightmuted)}
+.course .facts dd{margin:0;font-weight:700}
+.course .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.course .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-weight:700;font-size:17px;text-decoration:none;border-radius:999px;padding:13px 24px;line-height:1.2}
+.btn.wa{background:var(--brand);color:#fff}
+.btn.wa:hover,.btn.wa:focus-visible{background:#ff1a1a;outline:none}
+.btn.ghost{border:1px solid var(--nightline);color:var(--nightink)}
+.btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--brand);outline:none}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.course small{color:var(--nightmuted);font-size:13.5px}
+@media (max-width:620px){.cards{grid-template-columns:1fr}.course .gal{grid-template-columns:repeat(2,1fr)}.btn{width:100%}}
+
+
+</style></head><body>
+<main class="wrap">
+
+<header class="hero">
+ <span class="eyebrow">ملف مجاني من عمر غالب · علّقت «سلامة»</span>
+ <h1>حقيقي ولا <em>ذكاء اصطناعي</em>؟</h1>
+ <p>دليل الأمان: 5 اختبارات بتكشف فيها الذكاء الاصطناعي من الإنسان، بأي اتصال فيديو أو صوت أو حتى محادثة كتابة. ابعته لأهلك وأصحابك.</p>
+ <ul class="toc"><li><a href="#story"><b>١</b>القصة الحقيقية</a></li><li><a href="#tests"><b>٢</b>الاختبارات الخمسة</a></li><li><a href="#more"><b>٣</b>الصوت والكتابة</a></li><li><a href="#course"><b>★</b>الكورس</a></li></ul>
+</header>
+
+<section class="sec" id="story">
+ <div class="rh"><span class="num">١</span><div><h2>ليش هالشي مهم؟</h2><p class="en">A REAL STORY</p></div></div>
+ <div class="story">
+  <span class="big">$25M</span>
+  <p>موظف بشركة Arup الهندسية بهونغ كونغ حضر اجتماع فيديو، وكل اللي فيه، ومنهم المدير المالي، كانوا مزيفين بالذكاء الاصطناعي. حوّل حوالي 25 مليون دولار (200 مليون دولار هونغ كونغي) على 15 تحويلة.</p>
+  <p class="lead2">القصة انكشفت بشباط 2024 ونقلتها وسائل إعلام متل CNN، واسم الشركة انعرف بأيار 2024.</p>
+ </div>
+</section>
+
+<section class="sec" id="tests">
+ <div class="rh"><span class="num">٢</span><div><h2>الاختبارات الخمسة</h2><p class="en">5 SAFETY TESTS</p></div></div>
+ <p class="lead2">إذا وصلك اتصال وشكّيت فيه، جرّب أكتر من اختبار، مو واحد بس.</p>
+ <div class="cards"><article class="card"><div class="top"><span class="n">1</span><div><p class="feel">اتصال فيديو</p><h3>لفّ وجهك للجنب</h3></div></div><p>اطلب منه يلفّ راسه للجنب بالكامل. أغلب الديب فيك معمول من صور ومقاطع من القدّام، فلما يلفّ الوجه بيتشوّه أو بيطير أو بيتقطّع.</p></article><article class="card"><div class="top"><span class="n">2</span><div><p class="feel">اتصال فيديو</p><h3>مرّر إيدك قدام وجهك</h3></div></div><p>اطلب منه يغطي نص وجهه بإيده أو يمرّر شي قدام وجهه. الوجه المزيف بيتداخل مع الإيد وبيبيّن فيه خلل.</p></article><article class="card"><div class="top"><span class="n">3</span><div><p class="feel">اتصال فيديو</p><h3>كرّر حرف واحد 100 مرة</h3></div></div><p>اطلب منه يكرّر حرف متل A كتير. الشخصيات المؤتمتة ما بتتحمّل الكلام الطويل المكرّر وبتنهار، متل مقطع الأفاتار بالريل.</p></article><article class="card"><div class="top"><span class="n">4</span><div><p class="feel">اتصال فيديو</p><h3>أشّر على شي بالغرفة</h3></div></div><p>اطلب منه يأشّر على شي حقيقي جنبه أو يمسكه ويقرّبه للكاميرا. الحركة اللي مش متوقعة بتكشف الخلل.</p></article><article class="card"><div class="top"><span class="n">5</span><div><p class="feel">صوت وكتابة وفيديو</p><h3>سكّر واتصل على رقمه المعروف</h3></div></div><p>أضمن اختبار. سكّر، واتصل أو ابعت رسالة على الرقم اللي إنت بتعرفه من قبل، مش على الرقم أو الحساب اللي حكاك.</p></article></div>
+</section>
+
+<section class="sec" id="more">
+ <div class="rh"><span class="num">٣</span><div><h2>الصوت والكتابة</h2><p class="en">VOICE &amp; TEXT</p></div></div>
+ <dl class="notes">
+  <div><dt>كلمة سر عيلية</dt><dd>اتفق مع أهلك وأقرب الناس على كلمة أو جملة سرية، واطلبها بأي اتصال أو رسالة فيها طلب مصاري أو شي مستعجل. هي نصيحة من FBI.</dd></div>
+  <div><dt>بالكتابة</dt><dd>اسأله عن شي ما بيعرفه إلا الشخص الحقيقي (ذكرى بينكم، شي صار مؤخراً). وانقل الحديث لقناة تانية تتأكد فيها.</dd></div>
+  <div class="mis"><dt>علامات خطر</dt><dd>الشفايف مش ماشية مع الصوت، الوجه ما بيتفاعل مع تغيّر نبرة الحكي، واستعجال وضغط لتحويل مصاري.</dd></div>
+ </dl>
+ <div class="warn"><b>لا تفهمني غلط</b><p>هالاختبارات بتساعد، بس مش ضمان 100%. أقوى شي دايماً التأكد من قناة تانية (الاختبار 5). واختبار «كرّر حرف 100 مرة» من تجربة الريل، مش من دليل رسمي.</p></div>
+ <p class="src">المصادر: <a href="https://www.kaspersky.com/blog/how-to-recognize-a-deepfake/" target="_blank" rel="noopener">Kaspersky</a> · <a href="https://fortune.com/2022/09/03/live-deepfakes-detect-methods-zoom-fraud/" target="_blank" rel="noopener">Fortune: live deepfakes</a> · <a href="https://www.ic3.gov/PSA/2024/PSA241203" target="_blank" rel="noopener">FBI IC3</a> · <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" target="_blank" rel="noopener">Fortune: Arup</a></p>
+</section>
+
+<section class="course" id="course" aria-label="كورس الذكاء الاصطناعي">
+ <div class="cin">
+  <span class="ey">كورس من المستقبل</span>
+  <h2>إنشاء المحتوى المرئي <em>بالذكاء الاصطناعي</em></h2>
+  <p>هالملف حبة من اللي منشتغله بالكورس. من الفكرة للإعلان، بعقل فنان مو بكبسة زر: صور ثابتة وفيديو وحركة كاميرا وصوت، بإشراف الأستاذ عمر غالب.</p>
+  <dl class="facts">
+   <div><dt>المدة</dt><dd>12 درس · كل درس 60 لـ 90 دقيقة</dd></div>
+   <div><dt>طريقة الحضور</dt><dd>أونلاين مباشر وتفاعلي</dd></div>
+   <div><dt>تاريخ البدء</dt><dd>بيتحدد قريباً</dd></div>
+   <div><dt>المقاعد</dt><dd>محدودة، ولكل مشروع متابعة فردية</dd></div>
+  </dl>
+  <div class="cta">
+   <a class="btn wa" href="https://wa.me/905364886676?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%85%D8%B1%D8%8C%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%85%D9%84%D9%81%20%C2%AB%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%86%C2%BB%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20%D9%88%D8%A7%D9%84%D8%AD%D8%AC%D8%B2." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>للحجز والاستفسار: تواصل معنا</a>
+   <a class="btn ghost" href="../ai-course/">تفاصيل الكورس كاملة</a>
+  </div>
+  <small>واتساب: <span dir="ltr">+90 536 488 66 76</span></small>
+ </div>
+ <div class="gal">
+  <img src="../ai-course/img/w1.jpg" alt="فكرة بتقنع قبل ما تعجب" loading="lazy">
+  <img src="../ai-course/img/w2.jpg" alt="إعلان منتج بهوية ثابتة" loading="lazy">
+  <img src="../ai-course/img/w3.jpg" alt="أنماط إنتاج متعددة" loading="lazy">
+  <img src="../ai-course/img/w4.jpg" alt="من صورة ثابتة لفيديو" loading="lazy">
+ </div>
+</section>
+
+<section class="author" aria-label="عن عمر غالب">
+  <img class="mk" src="../shared/mark-red.png" alt="">
+  <div class="ph"><img src="../shared/omar.jpg" alt="عمر غالب"></div>
+  <div class="tx">
+   <span class="ey">إعداد وتقديم</span>
+   <h2 class="nm">عمر غالب</h2>
+   <span class="bar"></span>
+   <p class="role">فنان تشكيلي ومدرب جرافيك. إذا استفدت، تابعني لتشوف أكتر.</p>
+   <dl>
+    <div><dt>إنستغرام</dt><dd><a href="https://instagram.com/omarghalip" target="_blank" rel="noopener">@omarghalip</a></dd></div>
+    <div><dt>الموقع</dt><dd><a href="https://rafeka.com" target="_blank" rel="noopener">rafeka.com</a></dd></div>
+    <div><dt>للتسجيل بالكورس</dt><dd><span id="wa">+90 536 488 66 76</span><button class="copy" type="button" id="cpw" data-t="+905364886676">نسخ</button></dd></div>
+   </dl>
+   <img class="lg" src="../shared/rafeka-logo.png" alt="RAFEKA">
+  </div>
+ </section>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+ var box=b.closest('.prompt,.url');var el=box?box.querySelector('pre,code'):document.getElementById('wa');
+ var t=b.dataset.t||(el?el.textContent:'');
+ function done(){b.textContent='انتسخ ✓';b.classList.add('ok');setTimeout(function(){b.textContent='نسخ';b.classList.remove('ok')},1600)}
+ function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='انسخ المحدد'}
+ try{navigator.clipboard.writeText(t.trim()).then(done,sel)}catch(e){sel()}
+})});
+</script>
+</body></html>
