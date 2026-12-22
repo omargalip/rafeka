@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "video": "G:\\path\\to\\video1.mp4",
+      "date": "2027-01-05",
+      "time": "19:00",
+      "title": "عنوان قصير للفيديو",
+      "caption": "الكابشن الأساسي مرة وحدة هون",
+      "keyword": "كلاود",
+      "platforms": ["instagram", "facebook", "youtube", "tiktok"],
+      "overrides": { "tiktok": "كابشن مخصص لتيك توك (اختياري)" }
+    }
+  ]
+}
