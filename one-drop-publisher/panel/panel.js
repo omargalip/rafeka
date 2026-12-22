@@ -41,16 +41,41 @@ async function chat(message) {
   if (r.sid) chatSid = r.sid;
   try { return extractJson(r.text); } catch { return { reply: r.text || ('تعذر الاتصال بكلاود: ' + r.err.slice(0, 200)), plan: null }; }
 }
+
+// ---------- فحص ربط الحسابات (قراءة فقط) ----------
+const accFile = path.join(root, 'accounts.json');
+let accBusy = false;
+async function checkAccounts() {
+  if (accBusy) return { busy: true }; accBusy = true;
+  try {
+    const prompt = `${RULES}\n\nمهمة فحص للقراءة فقط، بدون أي نشر أو تعديل أو ضغط أزرار غير التنقل. استخدم متصفح كروم «رافقة» فقط (list_connected_browsers ثم select_browser على متصفح رافقة؛ إن لم تجده قل ذلك).\nافتح بالترتيب واقرأ اسم الحساب الظاهر:\n1) https://business.facebook.com/latest/home?asset_id=805062826034761 (اسم الصفحة وحساب انستغرام المربوط)\n2) https://www.facebook.com/me (اسم الحساب الشخصي)\n3) https://studio.youtube.com (اسم القناة ومعرّفها من الرابط)\n4) https://www.tiktok.com/tiktokstudio (اسم الحساب)\nإن ظهرت صفحة تسجيل دخول أو تحقق لأي منها اكتب ok=false و seen="needs login" ولا تحاول تسجيل الدخول.\nرجّع JSON فقط: {"browser":"","instagram":{"ok":true,"seen":""},"facebook":{"ok":true,"seen":""},"facebook_personal":{"ok":true,"seen":""},"youtube":{"ok":true,"seen":""},"tiktok":{"ok":true,"seen":""}}\nok=true فقط إن كان الحساب مطابقاً لحسابات عمر المسموحة (يوتيوب: القناة UClboDMgAGYiGNfZ6c3fTrRg).`;
+    const r = await runClaude(prompt, { chrome: true });
+    let j; try { j = extractJson(r.text); } catch (e) { j = { error: (r.text || r.err || String(e.message)).slice(0, 400) }; }
+    j.checkedAt = new Date().toISOString();
+    fs.writeFileSync(accFile, JSON.stringify(j, null, 2));
+    return j;
+  } finally { accBusy = false; }
+}
+// ---------- صورة مصغرة: لقطة من الفيديو عبر ffmpeg (إن وُجد) ----------
+function makeThumb(video) {
+  return new Promise(resolve => {
+    const out = path.join(root, 'thumbs', path.basename(video).replace(/\.[^.]+$/, '') + '.jpg');
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    const p = spawn('ffmpeg', ['-y', '-ss', '1.5', '-i', video, '-frames:v', '1', '-q:v', '2', out], { windowsHide: true });
+    p.on('close', c => resolve(c === 0 && fs.existsSync(out) ? out : ''));
+    p.on('error', () => resolve(''));
+  });
+}
 const PLATFORM_STEPS = {
   instagram_facebook: 'ميتا بزنس سويت (business.facebook.com/latest/reels_composer?asset_id=805062826034761): ريل واحد ينزل على انستغرام @omarghalip وصفحة فيسبوك «عمر غالب» معاً (الكابشن مختلف لكل واحد: فعّل تخصيص الكابشن لكل منصة إن وُجد، وإلا نفّذه مرتين). الجدولة من أداة ميتا نفسها.',
   youtube: 'يوتيوب ستوديو لقناة @Omargalip (UClboDMgAGYiGNfZ6c3fTrRg) كـShorts مجدولة.',
   facebook_personal: 'حساب عمر الشخصي على فيسبوك (مو الصفحة). لا تنشر فوراً أبداً. افحص هل الواجهة تسمح بجدولة منشور/ريل على الحساب الشخصي؛ إن لم تسمح رجّع status "NOT_SCHEDULABLE" بدون أي نشر. إن سمحت جدوله بنفس الموعد.',
   tiktok: 'تيك توك ستوديو (tiktok.com/tiktokstudio/upload) بحساب عمر، مجدول.',
 };
-async function publishOne(item, platformKey) {
+async function publishOne(item, platformKey, dry) {
   const caps = item.captions;
   const capText = platformKey === 'facebook_personal' ? `كابشن الحساب الشخصي:\n${caps.facebook_personal || caps.facebook}` : platformKey === 'instagram_facebook' ? `كابشن انستغرام:\n${caps.instagram}\n\nكابشن فيسبوك:\n${caps.facebook}` : `الكابشن:\n${caps[platformKey]}`;
-  const prompt = `${RULES}\n\nمهمة نشر واحدة. استخدم متصفح كروم «رافقة» فقط (select_browser على متصفح رافقة؛ إن وُجد أكثر من متصفح اختره هو).\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالفيديو (ملف محلي): ${item.video}\nالموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n\nالخطوات: 1) افتح المنصة وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف: STOP). 2) ارفع الملف المحلي؛ إن لم تستطع إرفاقه بطرق المتصفح العادية رجّع status "NEEDS_FILE" ولا تحاول التفافاً. 3) الصق الكابشن واضبط الموعد. 4) جدول (لا تنشر فوراً). 5) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.\nرجّع JSON فقط: {"status":"SCHEDULED|NEEDS_FILE|NOT_SCHEDULABLE|STOP","account_seen":"","evidence":"","note":""}`;
+  const prompt = `${RULES}\n\nمهمة نشر واحدة. استخدم متصفح كروم «رافقة» فقط (select_browser على متصفح رافقة؛ إن وُجد أكثر من متصفح اختره هو).\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالفيديو (ملف محلي): ${item.video}\nالموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n\nالخطوات: 1) افتح المنصة وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف: STOP). 2) ارفع الملف المحلي؛ إن لم تستطع إرفاقه بطرق المتصفح العادية رجّع status "NEEDS_FILE" ولا تحاول التفافاً. 3) الصق الكابشن واضبط الموعد. ${dry ? '4) هذه تجربة: لا تضغط زر الجدولة/النشر النهائي أبداً. توقف قبله، تأكد أن الكابشن والموعد ظاهرين صح، ثم اخرج من الصفحة بدون حفظ (تجاهل/Discard) ورجّع status "DRY_OK".' : '4) جدول (لا تنشر فوراً). 5) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.'}\n${item.thumb ? 'صورة مصغرة/غلاف: إن سمحت المنصة باختيار غلاف، ارفع الملف ' + item.thumb + ' كغلاف؛ إن لم تستطع تجاهل هذه الخطوة واذكر ذلك في note.' : ''}\nرجّع JSON فقط: {"status":"SCHEDULED|DRY_OK|NEEDS_FILE|NOT_SCHEDULABLE|STOP","account_seen":"","evidence":"","note":""}`;
   const r = await runClaude(prompt, { chrome: true });
   try { return extractJson(r.text); } catch (e) { return { status: 'ERROR', note: String(e.message) + ' ' + r.err.slice(0, 200) }; }
 }
@@ -61,15 +86,15 @@ async function publishJob(jobId, job) {
   for (const [n, item] of job.items.entries()) {
     for (const pk of (item.platforms_keys || ['instagram_facebook', 'facebook_personal', 'youtube', 'tiktok'])) {
       say(`فيديو ${n + 1}: ${pk} ...`);
-      const r = await publishOne(item, pk);
+      const r = await publishOne(item, pk, job.dry);
       say(`  → ${r.status} ${r.account_seen || ''} ${r.note || ''}`);
       job.results = job.results || []; job.results.push({ video: item.video, platform: pk, ...r });
       fs.writeFileSync(path.join(jobsDir, jobId + '.json'), JSON.stringify(job, null, 2));
       if (r.status === 'NOT_SCHEDULABLE' || r.status === 'NEEDS_FILE') { say('  تنبيه: ' + pk + ' يحتاج خطوة يدوية منك.'); }
       else if (r.status === 'STOP' || r.status === 'ERROR') { say('وقفت كل شي احتياطاً. راجع الرسالة أعلاه.'); return; }
-      await sleep(30000 + Math.random() * 60000); // فاصل بين المنصات
+      await sleep(job.dry ? 5000 : 30000 + Math.random() * 60000); // فاصل بين المنصات
     }
-    await sleep(120000 + Math.random() * 180000); // فاصل بين الفيديوهات
+    if (n < job.items.length - 1) await sleep(job.dry ? 5000 : 120000 + Math.random() * 180000); // فاصل بين الفيديوهات
   }
   say('خلص.');
 }
@@ -114,6 +139,15 @@ http.createServer((req, res) => {
     const f = path.join(__dirname, 'fonts', path.basename(req.url));
     if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'font/woff', 'Cache-Control': 'max-age=86400' }); return res.end(fs.readFileSync(f)); }
   }
+  if (req.method === 'GET' && req.url === '/api/accounts') return send(res, 200, fs.existsSync(accFile) ? JSON.parse(fs.readFileSync(accFile, 'utf8')) : {});
+  if (req.method === 'POST' && req.url === '/api/accounts/check') { checkAccounts().then(j => send(res, 200, j)).catch(e => send(res, 500, { error: e.message })); return; }
+  if (req.method === 'POST' && req.url === '/api/thumb') {
+    let b = ''; req.on('data', d => b += d); req.on('end', async () => { try { send(res, 200, { thumb: await makeThumb(JSON.parse(b).video) }); } catch (e) { send(res, 400, { error: e.message }); } }); return;
+  }
+  if (req.method === 'GET' && req.url.startsWith('/thumbs/')) {
+    const f = path.join(root, 'thumbs', decodeURIComponent(path.basename(req.url)));
+    if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'image/jpeg' }); return res.end(fs.readFileSync(f)); }
+  }
   if (req.method === 'POST' && req.url === '/api/write') {
     let b = ''; req.on('data', d => b += d); req.on('end', async () => { try { send(res, 200, await writeCaptions(JSON.parse(b))); } catch (e) { send(res, 500, { error: e.message }); } }); return;
   }
@@ -122,7 +156,7 @@ http.createServer((req, res) => {
       try {
         const data = JSON.parse(b); const id = new Date().toISOString().replace(/[:.]/g, '-');
         data.items.forEach(it => { it.time ||= cfg.time; });
-        const job = { id, status: 'running', items: data.items };
+        const job = { id, status: 'running', dry: !!data.dry, items: data.items };
         fs.writeFileSync(path.join(jobsDir, id + '.json'), JSON.stringify(job, null, 2));
         publishJob(id, job); send(res, 200, { ok: true, id });
       } catch (e) { send(res, 400, { error: e.message }); }

@@ -56,18 +56,12 @@ pre.rules{white-space:pre-wrap;font:inherit;font-size:13.5px;margin:0;color:#3b3
   <div class="row"><div><label>تاريخ أول فيديو</label><input id="d0" type="date"></div><div><label>الوقت</label><input id="t0" type="time" value="19:00"></div><div><label>كل كم يوم</label><input id="step" type="number" value="1" min="1"></div><div><label>أول رقم كود OMER</label><input id="c0" type="number" value="39"></div></div>
  </div>
  <div id="items"><div class="card empty">اكتب مسار الفولدر واضغط «اعرض الفيديوهات».</div></div>
- <div class="card bar"><button id="bw" onclick="writeAll()">٢ · اكتب الكابشنات</button><button id="bp" onclick="publishAll()" disabled>٣ · انشر على كل المنصات</button><span id="msg"></span></div>
+ <div class="card bar"><button id="bw" onclick="writeAll()">٢ · اكتب الكابشنات</button><button id="bp" onclick="publishAll()" disabled>٣ · انشر على كل المنصات</button><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="dry" style="width:auto"> تجربة بدون جدولة فعلية</label><span id="msg"></span></div>
  <div class="card"><h2>سجل التنفيذ</h2><div id="log">—</div></div>
 </section>
 <section class="view" id="v-sched"><h1>الجدول والسجل</h1><div class="sub">كل اللي انطلب من النظام ونتيجته على كل منصة.</div><div class="card" id="jobs"></div></section>
-<section class="view" id="v-acc"><h1>الحسابات</h1><div class="sub">النظام ما بينشر إلا على هالحسابات، وبيتأكد منها قبل كل جدولة.</div>
- <div class="card">
-  <div class="acc"><span class="chip ig">انستغرام</span><div class="who">@omarghalip<small>عن طريق ميتا بزنس سويت</small></div><span class="st wait">بانتظار الربط</span></div>
-  <div class="acc"><span class="chip fb">فيسبوك الصفحة</span><div class="who">عمر غالب<small>عن طريق ميتا بزنس سويت</small></div><span class="st wait">بانتظار الربط</span></div>
-  <div class="acc"><span class="chip fbp">فيسبوك الشخصي</span><div class="who">حسابك الشخصي<small>بيتجدول إذا فيسبوك بيسمح، وإلا بيخبرك</small></div><span class="st wait">بانتظار الربط</span></div>
-  <div class="acc"><span class="chip yt">يوتيوب</span><div class="who">@Omargalip<small>يوتيوب ستوديو · Shorts</small></div><span class="st wait">بانتظار الربط</span></div>
-  <div class="acc"><span class="chip tt">تيك توك</span><div class="who">حساب عمر<small>تيك توك ستوديو</small></div><span class="st wait">بانتظار الربط</span></div>
- </div></section>
+<section class="view" id="v-acc"><h1>الحسابات</h1><div class="sub">النظام ما بينشر إلا على هالحسابات، وبيتأكد منها من كروم رافقة قبل كل جدولة.</div>
+ <div class="card" id="accs"></div><div class="card bar"><button id="bchk" onclick="checkAcc()">افحص الربط مع كروم رافقة</button><span id="amsg" class="sub"></span></div></section>
 <section class="view" id="v-set"><h1>الإعدادات والقواعد</h1><div class="sub">القيم الثابتة اللي بيمشي عليها النظام.</div>
  <div class="card"><h2>الإعدادات</h2><div class="row"><div><label>الوقت الافتراضي</label><input id="s-time" type="time"></div><div><label>هاشتاغ عربي</label><input id="s-h1"></div><div><label>هاشتاغ إنجليزي</label><input id="s-h2"></div><div><label>رابط الواتساب</label><input id="s-wa"></div></div><br><button onclick="saveCfg()">حفظ</button> <span id="smsg" class="sub"></span></div>
  <div class="card"><h2>قواعد الكابشن والأمان</h2><pre class="rules" id="rules"></pre></div></section>
@@ -77,7 +71,7 @@ let cfg={},vids=[];const cls={instagram:'ig',facebook:'fb',facebook_personal:'fb
 const names={instagram:'انستغرام',facebook:'فيسبوك (الصفحة)',facebook_personal:'فيسبوك (الشخصي)',youtube:'يوتيوب',tiktok:'تيك توك'};
 const pnames={instagram_facebook:'انستغرام + الصفحة',facebook_personal:'فيسبوك الشخصي',youtube:'يوتيوب',tiktok:'تيك توك'};
 const $=id=>document.getElementById(id);const J=async(u,o)=>(await fetch(u,o)).json();
-document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('v-'+a.dataset.v).classList.add('on');if(a.dataset.v=='sched')loadJobs();if(a.dataset.v=='set')loadSet()});
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$('v-'+a.dataset.v).classList.add('on');if(a.dataset.v=='sched')loadJobs();if(a.dataset.v=='set')loadSet();if(a.dataset.v=='acc')loadAcc()});
 function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
 function esc(s){const d=document.createElement('div');d.textContent=s??'';return d.innerHTML}
 function go(v){document.querySelector('nav a[data-v='+v+']').click()}
@@ -90,9 +84,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&documen
 async function load(){const r=await J('/api/videos?dir='+encodeURIComponent($('dir').value));cfg=r.cfg;vids=r.videos.slice(0,6);
  const box=$('items');box.innerHTML='';if(r.error||!vids.length){box.innerHTML='<div class="card empty">'+(r.error||'ما في فيديوهات بهالمسار.')+'</div>';return}
  vids.forEach((v,i)=>{const d=document.createElement('div');d.className='card';d.dataset.i=i;
-  d.innerHTML=`<div class="vid"><span class="num">${i+1}</span><span class="vname">${esc(v.name)}</span></div><div class="row"><div><label>العنوان القصير</label><input class="title"></div><div><label>كلمة الـDM</label><input class="keyword"></div><div><label>رقم الكود</label><input class="code" type="number" value="${(+$('c0').value||39)+i}"></div><div><label>التاريخ</label><input class="date" type="date" value="${$('d0').value?addDays($('d0').value,i*(+$('step').value||1)):''}"></div></div>
-  <label>شو بيحكي الفيديو (جملتين، وكلاود بيكتب منهم)</label><textarea class="idea"></textarea><div class="plats"></div>`;box.appendChild(d)})}
-function read(d){const g=c=>d.querySelector('.'+c).value.trim();const v=vids[d.dataset.i];return{video:v.path,title:g('title'),idea:g('idea'),keyword:g('keyword'),code:g('code'),date:g('date'),time:$('t0').value||'19:00'}}
+  d.innerHTML=`<div class="vid"><span class="num">${i+1}</span><span class="vname">${esc(v.name)}</span><img class="th" style="height:64px;border-radius:8px;margin-inline-start:auto;display:none"></div><div class="row"><div><label>العنوان القصير</label><input class="title"></div><div><label>كلمة الـDM</label><input class="keyword"></div><div><label>رقم الكود</label><input class="code" type="number" value="${(+$('c0').value||39)+i}"></div><div><label>التاريخ</label><input class="date" type="date" value="${$('d0').value?addDays($('d0').value,i*(+$('step').value||1)):''}"></div></div>
+  <label>شو بيحكي الفيديو (جملتين، وكلاود بيكتب منهم)</label><textarea class="idea"></textarea><div class="plats"></div>`;box.appendChild(d);J('/api/thumb',{method:'POST',body:JSON.stringify({video:v.path})}).then(t=>{if(t.thumb){d.dataset.thumb=t.thumb;const im=d.querySelector('.th');im.src='/thumbs/'+encodeURIComponent(t.thumb.split(/[\\/]/).pop());im.style.display='block'}})})}
+function read(d){const g=c=>d.querySelector('.'+c).value.trim();const v=vids[d.dataset.i];return{video:v.path,thumb:d.dataset.thumb||'',title:g('title'),idea:g('idea'),keyword:g('keyword'),code:g('code'),date:g('date'),time:$('t0').value||'19:00'}}
 async function writeAll(){const cards=[...document.querySelectorAll('.card[data-i]')];if(!cards.length){$('msg').textContent='اعرض الفيديوهات أول';return}
  $('bw').disabled=true;let n=0;
  for(const d of cards){const it=read(d);if(!it.title||!it.idea){$('msg').textContent='عبّي العنوان وفكرة كل فيديو';$('bw').disabled=false;return}
@@ -103,13 +97,18 @@ async function writeAll(){const cards=[...document.querySelectorAll('.card[data-
  $('msg').textContent='الكابشنات جاهزة. عدّل إذا بدك ثم انشر.';$('bw').disabled=false;$('bp').disabled=false}
 async function publishAll(){const items=[...document.querySelectorAll('.card[data-i]')].map(d=>{const it=read(d);it.captions={};d.querySelectorAll('.plats textarea').forEach(t=>it.captions[t.dataset.k]=t.value);return it});
  if(items.some(i=>!i.date)){$('msg').textContent='ناقص تاريخ';return}
- if(!confirm('بدّي أجدول '+items.length+' فيديو على كل المنصات. متأكد؟'))return;
- $('bp').disabled=true;const r=await J('/api/publish',{method:'POST',body:JSON.stringify({items})});if(!r.ok){$('msg').textContent=r.error;return}
+ if(!confirm(($('dry').checked?'تجربة بدون جدولة فعلية لـ ':'بدّي أجدول ')+items.length+' فيديو على كل المنصات. متأكد؟'))return;
+ $('bp').disabled=true;const r=await J('/api/publish',{method:'POST',body:JSON.stringify({items,dry:$('dry').checked})});if(!r.ok){$('msg').textContent=r.error;return}
  $('msg').textContent='بدأ التنفيذ بالخلفية...';const t=setInterval(async()=>{const l=await J('/api/log/'+r.id);$('log').textContent=l.lines.join('\n')||'—';if(l.lines.some(x=>/خلص\.|وقفت/.test(x))){clearInterval(t);$('msg').textContent='انتهى. شوف «الجدول والسجل».'}},4000)}
 async function loadJobs(){const r=await J('/api/jobs');const rows=[];r.jobs.forEach(j=>(j.items||[]).forEach(it=>{const res=(j.results||[]).filter(x=>x.video==it.video);const name=it.video.split(/[\\/]/).pop();
-  const cells=Object.keys(pnames).map(p=>{const x=res.find(y=>y.platform==p);const c=!x?'wait':x.status=='SCHEDULED'?'ok':'bad';const t=!x?'بالانتظار':x.status=='SCHEDULED'?'مجدول':x.status=='NEEDS_FILE'?'بدو رفع يدوي':x.status=='NOT_SCHEDULABLE'?'ما بيتجدول':'وقف';return `<td><span class="st ${c}">${t}</span></td>`}).join('');
+  const cells=Object.keys(pnames).map(p=>{const x=res.find(y=>y.platform==p);const c=!x?'wait':(x.status=='SCHEDULED'||x.status=='DRY_OK')?'ok':'bad';const t=!x?'بالانتظار':x.status=='SCHEDULED'?'مجدول':x.status=='DRY_OK'?'تجربة ناجحة':x.status=='NEEDS_FILE'?'بدو رفع يدوي':x.status=='NOT_SCHEDULABLE'?'ما بيتجدول':'وقف';return `<td><span class="st ${c}">${t}</span></td>`}).join('');
   rows.push(`<tr><td>${esc(name)}</td><td>${esc(it.date)} ${esc(it.time)}</td>${cells}</tr>`)}));
  $('jobs').innerHTML=rows.length?`<table><tr><th>الفيديو</th><th>الموعد</th>${Object.values(pnames).map(n=>'<th>'+n+'</th>').join('')}</tr>${rows.join('')}</table>`:'<div class="empty">لسا ما في شي منشور من النظام.</div>'}
+const accDef={instagram:['انستغرام','@omarghalip','عن طريق ميتا بزنس سويت'],facebook:['فيسبوك الصفحة','عمر غالب','عن طريق ميتا بزنس سويت'],facebook_personal:['فيسبوك الشخصي','حسابك الشخصي','بيتجدول إذا فيسبوك بيسمح، وإلا بيخبرك'],youtube:['يوتيوب','@Omargalip','يوتيوب ستوديو · Shorts'],tiktok:['تيك توك','حساب عمر','تيك توك ستوديو']};
+function drawAcc(a){$('accs').innerHTML=Object.keys(accDef).map(k=>{const d=accDef[k],x=a[k];const st=!x?['wait','ما انفحص بعد']:x.ok?['ok','مربوط']:['bad','مو مربوط'];return `<div class="acc"><span class="chip ${cls[k]}">${d[0]}</span><div class="who">${esc(x&&x.seen?x.seen:d[1])}<small>${d[2]}</small></div><span class="st ${st[0]}">${st[1]}</span></div>`}).join('');
+ $('amsg').textContent=a.error?('خطأ: '+a.error):a.checkedAt?('آخر فحص: '+new Date(a.checkedAt).toLocaleString('ar')+(a.browser?' · '+a.browser:'')):''}
+async function loadAcc(){drawAcc(await J('/api/accounts'))}
+async function checkAcc(){$('bchk').disabled=true;$('amsg').textContent='عم أفحص من كروم رافقة، بياخد دقيقة أو دقيقتين...';try{drawAcc(await J('/api/accounts/check',{method:'POST'}))}catch(e){$('amsg').textContent='تعذر الفحص'}$('bchk').disabled=false}
 async function loadSet(){const c=await J('/api/config');$('s-time').value=c.time;$('s-h1').value=c.hashtag;$('s-h2').value=c.hashtagEn||'';$('s-wa').value=c.whatsapp;$('rules').textContent=(await J('/api/rules')).rules}
 async function saveCfg(){await J('/api/config',{method:'POST',body:JSON.stringify({time:$('s-time').value,hashtag:$('s-h1').value,hashtagEn:$('s-h2').value,whatsapp:$('s-wa').value})});$('smsg').textContent='انحفظ'}
 </script></html>
