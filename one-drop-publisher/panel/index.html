@@ -1,39 +1,42 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>لوحة النشر</title>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>نظام النشر</title>
 <style>
-body{font-family:Tahoma,Arial,sans-serif;background:#EEEBE6;color:#111;margin:0;padding:24px;max-width:980px;margin-inline:auto}
-h1{font-size:22px}.card{background:#fff;border-radius:14px;padding:16px;margin:14px 0;box-shadow:0 1px 4px #0002}
+body{font-family:Tahoma,Arial,sans-serif;background:#EEEBE6;color:#111;margin:0;padding:24px;max-width:1000px;margin-inline:auto}
+h1{font-size:24px;margin:0 0 4px}.sub{color:#666;font-size:13px;margin-bottom:14px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0002}
 label{display:block;font-size:13px;margin:8px 0 3px;color:#555}input,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:8px;font:inherit}
-textarea{min-height:70px}.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-button{background:#E00000;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;cursor:pointer}button.s{background:#444}
-pre{white-space:pre-wrap;background:#f5f3ef;border-radius:8px;padding:8px;font-size:13px;margin:4px 0}.plats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.note{font-size:13px;color:#555}.ok{color:#0a7d2c;font-weight:bold}
+textarea{min-height:60px}.row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{background:#E00000;color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;cursor:pointer}button.s{background:#444}button:disabled{opacity:.5}
+pre{white-space:pre-wrap;background:#f5f3ef;border-radius:8px;padding:8px;font-size:13px;margin:4px 0}.plats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#log{background:#111;color:#9f9;font-family:monospace;font-size:13px;min-height:90px;white-space:pre-wrap;border-radius:10px;padding:10px}
 </style>
-<h1>لوحة النشر الموحّد</h1>
-<p class="note">1) حط الفيديوهات بفولدر <b id="drop"></b> &nbsp; 2) عبّي الكابشن والتاريخ &nbsp; 3) «جهّز للنشر» &nbsp; 4) قول لكلاود بالشات: <b>انشر</b></p>
-<label>مسار فولدر الفيديوهات (اتركه فاضي لفولدر drop)</label><input id="dir" placeholder="مثال: E:\\ريل 2027\\جديد"><br><br><button class="s" onclick="load()">اعرض الفيديوهات</button>
+<h1>نظام النشر الموحّد</h1><div class="sub">انستغرام + فيسبوك + يوتيوب شورتس + تيك توك · بتوقيت إسطنبول · كلاود بينشر من كروم رافقة</div>
+<div class="card">
+ <label>مسار فولدر الفيديوهات</label><input id="dir" placeholder="E:\ريل 2027\جديد">
+ <div class="row"><div><label>تاريخ أول فيديو</label><input id="d0" type="date"></div><div><label>الوقت</label><input id="t0" type="time" value="19:00"></div><div><label>كل كم يوم</label><input id="step" type="number" value="1" min="1"></div><div><label>أول رقم كود OMER</label><input id="c0" type="number" value="39"></div></div><br>
+ <button class="s" onclick="load()">اعرض الفيديوهات</button>
+</div>
 <div id="items"></div>
-<div class="card"><button onclick="saveJob()">جهّز للنشر</button> <span id="msg"></span></div>
+<div class="card"><button id="bw" onclick="writeAll()">١) اكتب الكابشنات</button> &nbsp; <button id="bp" onclick="publishAll()" disabled>٢) انشر على كل المنصات</button> <span id="msg"></span></div>
+<div class="card"><b>سجل التنفيذ</b><div id="log">—</div></div>
 <script>
-let cfg={}, vids=[], timers={};
-async function load(){const r=await (await fetch('/api/videos?dir='+encodeURIComponent(document.getElementById('dir').value))).json();cfg=r.cfg;vids=r.videos;document.getElementById('drop').textContent=r.dropDir;if(r.error)alert(r.error);
- const box=document.getElementById('items');box.innerHTML='';
- if(!vids.length) box.innerHTML='<div class="card">ما في فيديوهات بالفولدر لسا.</div>';
+let cfg={},vids=[],caps={};const names={instagram:'انستغرام',facebook:'فيسبوك (الصفحة)',youtube:'يوتيوب',tiktok:'تيك توك'};
+const $=id=>document.getElementById(id);
+function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+async function load(){const r=await (await fetch('/api/videos?dir='+encodeURIComponent($('dir').value))).json();cfg=r.cfg;vids=r.videos.slice(0,6);if(r.error)alert(r.error);
+ const box=$('items');box.innerHTML='';if(!vids.length)box.innerHTML='<div class="card">ما في فيديوهات بهالمسار.</div>';
  vids.forEach((v,i)=>{const d=document.createElement('div');d.className='card';d.dataset.i=i;
-  d.innerHTML=`<b>${v.name}</b>
-  <label>العنوان (تيك توك ويوتيوب)</label><input class="title">
-  <label>الكابشن الأساسي أو فكرة الفيديو بكلمتين (اتركه فاضي وكلاود بيكتب كل كابشن بصياغة مختلفة لكل منصة)</label><textarea class="caption"></textarea>
-  <div class="row"><div><label>الكلمة المفتاحية للـDM</label><input class="keyword"></div><div><label>رقم الكود (OMER__) التالي 39</label><input class="code" type="number"></div></div><div class="row"><div><label>التاريخ</label><input class="date" type="date"></div><div><label>الوقت (إسطنبول)</label><input class="time" type="time" value="${cfg.time}"></div></div>
-  <label>كابشن مخصص لمنصة (اختياري: تيك توك)</label><input class="ovt">
-  <div class="plats"></div>`;
-  box.appendChild(d);d.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',()=>{clearTimeout(timers[i]);timers[i]=setTimeout(()=>preview(d),300)}));});}
-function read(d){const g=c=>d.querySelector('.'+c).value.trim();const v=vids[d.dataset.i];const it={video:v.path,title:g('title'),caption:g('caption'),keyword:g('keyword'),code:g('code'),date:g('date'),time:g('time'),platforms:['instagram','facebook','youtube','tiktok'],overrides:{}};if(g('ovt'))it.overrides.tiktok=g('ovt');return it}
-async function preview(d){const it=read(d);if(!it.caption){d.querySelector('.plats').innerHTML='<div class=note>كلاود بيكتب الكابشنات</div>';return}const c=await (await fetch('/api/captions',{method:'POST',body:JSON.stringify(it)})).json();
- const names={instagram:'انستغرام',facebook:'فيسبوك (الصفحة)',youtube:'يوتيوب',tiktok:'تيك توك'};
- d.querySelector('.plats').innerHTML=Object.keys(names).map(k=>`<div><b>${names[k]}</b><pre></pre></div>`).join('');
- [...d.querySelectorAll('.plats pre')].forEach((p,i)=>p.textContent=c[Object.keys(names)[i]]);}
-async function saveJob(){const items=[...document.querySelectorAll('.card[data-i]')].map(read);
- const bad=items.find(i=>!i.date);if(bad||!items.length){document.getElementById('msg').textContent='عبّي التاريخ لكل فيديو';return}
- const r=await (await fetch('/api/job',{method:'POST',body:JSON.stringify({items})})).json();
- document.getElementById('msg').innerHTML=r.ok?'<span class="ok">تمام، انحفظ. هلأ قول لكلاود بالشات: انشر</span>':'خطأ: '+r.error}
-load();
+  d.innerHTML=`<b>${i+1}. ${v.name}</b><div class="row"><div><label>العنوان القصير</label><input class="title"></div><div><label>كلمة الـDM</label><input class="keyword"></div><div><label>رقم الكود</label><input class="code" type="number" value="${(+$('c0').value||39)+i}"></div><div><label>التاريخ</label><input class="date" type="date" value="${$('d0').value?addDays($('d0').value,i*(+$('step').value||1)):''}"></div></div>
+  <label>شو بيحكي الفيديو (جملتين، وكلاود بيكتب منهم)</label><textarea class="idea"></textarea><div class="plats"></div>`;box.appendChild(d)})}
+function read(d){const g=c=>d.querySelector('.'+c).value.trim();const v=vids[d.dataset.i];return{video:v.path,title:g('title'),idea:g('idea'),keyword:g('keyword'),code:g('code'),date:g('date'),time:$('t0').value||'19:00'}}
+async function writeAll(){$('bw').disabled=true;$('msg').textContent='كلاود عم يكتب...';
+ for(const d of document.querySelectorAll('.card[data-i]')){const it=read(d);if(!it.title||!it.idea){$('msg').textContent='عبّي العنوان وفكرة كل فيديو';$('bw').disabled=false;return}
+  const r=await (await fetch('/api/write',{method:'POST',body:JSON.stringify(it)})).json();if(r.error){$('msg').textContent='خطأ: '+r.error;$('bw').disabled=false;return}
+  d._caps=r;d.querySelector('.plats').innerHTML=Object.keys(names).map(k=>`<div><b>${names[k]}</b><textarea data-k="${k}"></textarea></div>`).join('');
+  d.querySelectorAll('.plats textarea').forEach(t=>t.value=r[t.dataset.k]||'')}
+ $('msg').textContent='جاهزة. عدّل إذا بدك ثم انشر.';$('bw').disabled=false;$('bp').disabled=false}
+async function publishAll(){const items=[...document.querySelectorAll('.card[data-i]')].map(d=>{const it=read(d);it.captions={};d.querySelectorAll('.plats textarea').forEach(t=>it.captions[t.dataset.k]=t.value);return it});
+ if(items.some(i=>!i.date)){$('msg').textContent='ناقص تاريخ';return}
+ if(!confirm('بدّي أجدول '+items.length+' فيديو على كل المنصات. متأكد؟'))return;
+ $('bp').disabled=true;const r=await (await fetch('/api/publish',{method:'POST',body:JSON.stringify({items})})).json();if(!r.ok){$('msg').textContent=r.error;return}
+ $('msg').textContent='بدأ التنفيذ...';const t=setInterval(async()=>{const l=await (await fetch('/api/log/'+r.id)).json();$('log').textContent=l.lines.join('\n')||'—';if(l.lines.some(x=>/خلص\.|وقفت/.test(x)))clearInterval(t)},4000)}
 </script></html>

@@ -6,6 +6,62 @@ fs.mkdirSync(dropDir, { recursive: true }); fs.mkdirSync(jobsDir, { recursive: t
 const cfg = JSON.parse(fs.readFileSync(path.join(root, 'config.json'), 'utf8'));
 const buildCaptions = require(path.join(root, 'captions.js'));
 const send = (res, code, body, type = 'application/json; charset=utf-8') => { res.writeHead(code, { 'Content-Type': type }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
+
+// ---------- Claude (headless) runner: نفس أسلوب نظام المونتاج ----------
+const { spawn } = require('child_process');
+const claudeExe = process.env.CLAUDE_EXE || path.join(process.env.USERPROFILE || '', '.local', 'bin', 'claude.exe');
+const logs = {}; // jobId -> [lines]
+function runClaude(prompt, { chrome = false, jobId = '' } = {}) {
+  return new Promise(resolve => {
+    const args = ['-p', prompt, '--output-format', 'json', '--append-system-prompt',
+      'أنت تشتغل لعمر غالب. الأمان أولاً: لا تنشر من أي حساب غير حساباته، وتوقف فوراً عند أي تسجيل دخول أو كابتشا أو تحقق أو تحذير.',
+      '--allowedTools', chrome ? 'mcp__claude-in-chrome' : 'Read'];
+    if (chrome) args.push('--chrome');
+    const p = spawn(claudeExe, args, { windowsHide: true });
+    let out = '', err = '';
+    p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d);
+    p.on('close', code => { let text = out; try { text = JSON.parse(out).result || out; } catch {} resolve({ code, text, err }); });
+    p.on('error', e => resolve({ code: -1, text: '', err: String(e) }));
+  });
+}
+function extractJson(t) { const m = t.match(/\{[\s\S]*\}/); if (!m) throw new Error('ما رجع JSON: ' + t.slice(0, 200)); return JSON.parse(m[0]); }
+const RULES = fs.readFileSync(path.join(__dirname, '..', 'RULES.md'), 'utf8');
+async function writeCaptions(item) {
+  const prompt = `${RULES}\n\nاكتب كابشن لكل منصة لهذا الفيديو. الفكرة: ${item.idea || item.title}\nالعنوان: ${item.title}\nالكلمة المفتاحية للـDM: ${item.keyword || 'لا يوجد'}\nكود انستغرام/فيسبوك: ${item.code ? 'OMER' + item.code + ' / FBOMER' + item.code : 'لا يوجد'}\nكل منصة بصياغة مختلفة فعلاً (مو مجرد تبديل كلمات). رجّع JSON فقط بالشكل: {"instagram":"","facebook":"","youtube":"","tiktok":""}`;
+  const r = await runClaude(prompt);
+  return extractJson(r.text);
+}
+const PLATFORM_STEPS = {
+  instagram_facebook: 'ميتا بزنس سويت (business.facebook.com/latest/reels_composer?asset_id=805062826034761): ريل واحد ينزل على انستغرام @omarghalip وصفحة فيسبوك «عمر غالب» معاً (الكابشن مختلف لكل واحد: فعّل تخصيص الكابشن لكل منصة إن وُجد، وإلا نفّذه مرتين). الجدولة من أداة ميتا نفسها.',
+  youtube: 'يوتيوب ستوديو لقناة @Omargalip (UClboDMgAGYiGNfZ6c3fTrRg) كـShorts مجدولة.',
+  tiktok: 'تيك توك ستوديو (tiktok.com/tiktokstudio/upload) بحساب عمر، مجدول.',
+};
+async function publishOne(item, platformKey) {
+  const caps = item.captions;
+  const capText = platformKey === 'instagram_facebook' ? `كابشن انستغرام:\n${caps.instagram}\n\nكابشن فيسبوك:\n${caps.facebook}` : `الكابشن:\n${caps[platformKey]}`;
+  const prompt = `${RULES}\n\nمهمة نشر واحدة. استخدم متصفح كروم «رافقة» فقط (select_browser على متصفح رافقة؛ إن وُجد أكثر من متصفح اختره هو).\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالفيديو (ملف محلي): ${item.video}\nالموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n\nالخطوات: 1) افتح المنصة وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف: STOP). 2) ارفع الملف المحلي؛ إن لم تستطع إرفاقه بطرق المتصفح العادية رجّع status "NEEDS_FILE" ولا تحاول التفافاً. 3) الصق الكابشن واضبط الموعد. 4) جدول (لا تنشر فوراً). 5) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.\nرجّع JSON فقط: {"status":"SCHEDULED|NEEDS_FILE|STOP","account_seen":"","evidence":"","note":""}`;
+  const r = await runClaude(prompt, { chrome: true });
+  try { return extractJson(r.text); } catch (e) { return { status: 'ERROR', note: String(e.message) + ' ' + r.err.slice(0, 200) }; }
+}
+async function publishJob(jobId, job) {
+  const log = logs[jobId] = [];
+  const say = m => { log.push(`${new Date().toLocaleTimeString()} ${m}`); };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  for (const [n, item] of job.items.entries()) {
+    for (const pk of (item.platforms_keys || ['instagram_facebook', 'youtube', 'tiktok'])) {
+      say(`فيديو ${n + 1}: ${pk} ...`);
+      const r = await publishOne(item, pk);
+      say(`  → ${r.status} ${r.account_seen || ''} ${r.note || ''}`);
+      job.results = job.results || []; job.results.push({ video: item.video, platform: pk, ...r });
+      fs.writeFileSync(path.join(jobsDir, jobId + '.json'), JSON.stringify(job, null, 2));
+      if (r.status === 'STOP' || r.status === 'ERROR') { say('وقفت كل شي احتياطاً. راجع الرسالة أعلاه.'); return; }
+      await sleep(30000 + Math.random() * 60000); // فاصل بين المنصات
+    }
+    await sleep(120000 + Math.random() * 180000); // فاصل بين الفيديوهات
+  }
+  say('خلص.');
+}
+
 http.createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/') return send(res, 200, fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), 'text/html; charset=utf-8');
   if (req.method === 'GET' && req.url.startsWith('/api/videos')) {
@@ -30,5 +86,20 @@ http.createServer((req, res) => {
       } catch (e) { send(res, 400, { error: e.message }); }
     }); return;
   }
+  if (req.method === 'POST' && req.url === '/api/write') {
+    let b = ''; req.on('data', d => b += d); req.on('end', async () => { try { send(res, 200, await writeCaptions(JSON.parse(b))); } catch (e) { send(res, 500, { error: e.message }); } }); return;
+  }
+  if (req.method === 'POST' && req.url === '/api/publish') {
+    let b = ''; req.on('data', d => b += d); req.on('end', () => {
+      try {
+        const data = JSON.parse(b); const id = new Date().toISOString().replace(/[:.]/g, '-');
+        data.items.forEach(it => { it.time ||= cfg.time; });
+        const job = { id, status: 'running', items: data.items };
+        fs.writeFileSync(path.join(jobsDir, id + '.json'), JSON.stringify(job, null, 2));
+        publishJob(id, job); send(res, 200, { ok: true, id });
+      } catch (e) { send(res, 400, { error: e.message }); }
+    }); return;
+  }
+  if (req.method === 'GET' && req.url.startsWith('/api/log/')) return send(res, 200, { lines: logs[req.url.slice(9)] || [] });
   send(res, 404, { error: 'not found' });
 }).listen(4717, '127.0.0.1', () => { console.log('اللوحة جاهزة: http://localhost:4717'); if (process.platform==="win32") exec("start \"\" http://localhost:4717"); });
