@@ -73,25 +73,27 @@ const PLATFORM_STEPS = {
   facebook_personal: 'حساب عمر الشخصي على فيسبوك (مو الصفحة). لا تنشر فوراً أبداً. افحص هل الواجهة تسمح بجدولة منشور/ريل على الحساب الشخصي؛ إن لم تسمح رجّع status "NOT_SCHEDULABLE" بدون أي نشر. إن سمحت جدوله بنفس الموعد.',
   tiktok: 'تيك توك ستوديو (tiktok.com/tiktokstudio/upload) بحساب عمر، مجدول.',
 };
-// مراقب نافذة الملفات: بيشتغل بالتوازي مع كلاود، وأول ما تنفتح نافذة "فتح" تبع كروم بيعبّيها ويضغط فتح
-function watchFileDialog(file, timeoutSec = 420) {
-  let out = '';
-  const p = spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'filedialog.ps1'), '-Path', file, '-TimeoutSec', String(timeoutSec)], { windowsHide: true });
-  p.stdout.on('data', d => out += d);
-  const done = new Promise(resolve => { p.on('close', () => resolve(out.trim().split(/\r?\n/).pop() || 'ERR')); p.on('error', () => resolve('ERR')); });
-  return { done, kill: () => { try { p.kill(); } catch {} }, result: () => out.trim().split(/\r?\n/).pop() || '' };
+// منصات بيرفعها النظام بنافذته الخاصة (Playwright): ميتا وتيك توك
+function runPlatform(plat, item, caption, dry) {
+  return new Promise(resolve => {
+    const f = path.join(jobsDir, `_run_${plat}_${Date.now()}.json`);
+    fs.writeFileSync(f, JSON.stringify({ item, caption, dry }));
+    const p = spawn('node', [path.join(root, 'platforms', 'run.js'), plat, f], { cwd: root, windowsHide: true });
+    let out = '', err = ''; p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d);
+    p.on('close', () => { try { fs.unlinkSync(f); } catch {} const m = out.match(/RESULT:(\{.*\})/); resolve(m ? JSON.parse(m[1]) : { status: 'ERROR', note: (err || out).slice(-300) }); });
+    p.on('error', e => resolve({ status: 'ERROR', note: String(e) }));
+  });
 }
 const OUTJ = '{"status":"SCHEDULED|DRY_OK|NEEDS_FILE|NOT_SCHEDULABLE|STOP","account_seen":"","evidence":"","note":""}';
 async function publishOne(item, platformKey, dry) {
   const caps = item.captions;
+  if (platformKey === 'instagram_facebook') return runPlatform('meta', item, { instagram: caps.instagram, facebook: caps.facebook }, dry);
+  if (platformKey === 'tiktok') return runPlatform('tiktok', item, caps.tiktok, dry);
   const capText = platformKey === 'facebook_personal' ? `كابشن الحساب الشخصي:\n${caps.facebook_personal || caps.facebook}` : platformKey === 'instagram_facebook' ? `كابشن انستغرام:\n${caps.instagram}\n\nكابشن فيسبوك:\n${caps.facebook}` : `الكابشن:\n${caps[platformKey]}`;
   const browser = cfg.browserDeviceId ? 'استخدم فقط متصفح عمر «رافقة» صاحب deviceId ' + cfg.browserDeviceId + ' (select_browser عليه أولاً). إن لم يكن متصلاً رجّع STOP.' : 'لم يُحدد متصفح رافقة بعد: رجّع STOP واطلب فحص الربط من صفحة الحسابات.';
-  const prompt = `${RULES}\n\nمهمة نشر واحدة. ${browser}\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالفيديو (ملف محلي): ${item.video}\nالموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n\nالخطوات:\n1) افتح صفحة الرفع/الإنشاء وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف أو ظهر تسجيل دخول: STOP).\n2) ارفع ملف الفيديو بأداة المتصفح file_upload (mcp__claude-in-chrome__file_upload) مع المسار المحلي أعلاه على عنصر اختيار الملف (input type=file؛ ابحث عنه بـfind/read_page، وقد يكون مخفياً خلف زر «إضافة فيديو»). لا تضغط زر الإضافة لفتح نافذة ويندوز. بعد الرفع تأكد أن الفيديو ظهر في الصفحة. إن رفضت الأداة الملف (حجم/صلاحية) أو لم يظهر الفيديو رجّع NEEDS_FILE مع نص الخطأ حرفياً في note، ولا تلتف.\n3) انتظر اكتمال الرفع، ثم الصق الكابشن (إن كان هناك كابشنان فعّل «تخصيص المنشور لكل منصة» وضع كل كابشن بمكانه) واضبط الموعد.\n${dry ? '4) هذه تجربة: لا تضغط زر الجدولة/النشر النهائي أبداً. توقف قبله، تأكد أن الكابشن والموعد ظاهرين صح، ثم اخرج بدون حفظ (تجاهل/Discard/مغادرة) ورجّع status "DRY_OK".' : '4) جدول (لا تنشر فوراً أبداً). 5) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.'}\nرجّع JSON فقط: ${OUTJ}`;
-  const w = watchFileDialog(item.video);
+  const prompt = `${RULES}\n\nمهمة نشر واحدة. ${browser}\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالفيديو (ملف محلي): ${item.video}\nالموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n\nالخطوات:\n1) افتح صفحة الرفع/الإنشاء وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف أو ظهر تسجيل دخول: STOP).\n2) ملف الفيديو يرفعه عمر بنفسه كمسودة. ابحث في قائمة المحتوى عن مسودة باسم الملف (بدون الامتداد) وافتح تفاصيلها. إن لم تجد المسودة رجّع NEEDS_FILE (معناها: عمر لازم يسحب الملف إلى يوتيوب ستوديو أولاً) ولا تحاول رفعه.\n3) انتظر اكتمال الرفع، ثم الصق الكابشن (إن كان هناك كابشنان فعّل «تخصيص المنشور لكل منصة» وضع كل كابشن بمكانه) واضبط الموعد.\n${dry ? '4) هذه تجربة: لا تضغط زر الجدولة/النشر النهائي أبداً. توقف قبله، تأكد أن الكابشن والموعد ظاهرين صح، ثم اخرج بدون حفظ (تجاهل/Discard/مغادرة) ورجّع status "DRY_OK".' : '4) جدول (لا تنشر فوراً أبداً). 5) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.'}\nرجّع JSON فقط: ${OUTJ}`;
   const r = await runClaude(prompt, { chrome: true });
-  w.kill();
   let j; try { j = extractJson(r.text); } catch (e) { j = { status: 'ERROR', note: String(e.message) + ' ' + r.err.slice(0, 200) }; }
-  j.file_dialog = w.result() || 'not_seen';
   return j;
 }
 async function publishJob(jobId, job) {

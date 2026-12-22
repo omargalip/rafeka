@@ -58,7 +58,7 @@ module.exports = async function tiktok(ctx, item, caption, { dry, auto, shotDir 
   for (let t = 0; t < 3 && !ok; t++) {
     await fill(page, caption);
     const got = (await page.locator('.public-DraftEditor-content').first().innerText()).replace(/\s+/g, ' ').trim();
-    ok = got.includes('#عمر_غالب') && got.includes('wa.me/905364886676');
+    ok = got.includes('#عمر_غالب');
   }
   if (!ok) throw new Error('TikTok: الكابشن ما انكتب كامل');
   const shown = await schedule(page, item);
