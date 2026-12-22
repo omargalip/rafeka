@@ -3,6 +3,8 @@ module.exports = function build(item, cfg) {
   const wa = `${cfg.courseLine} ${cfg.whatsapp}`;
   const kw = item.keyword;
   const base = item.caption.trim();
+  const ig = item.code ? `OMER${item.code}` : cfg.codes.instagram;
+  const fb = item.code ? `FBOMER${item.code}` : cfg.codes.facebook;
   const out = {
     // انستغرام: كلمة مفتاحية للـ DM + كود IG
     instagram: `${base}\n\n${kw ? `علّق «${kw}» وبيوصلك الملف عالخاص\n` : ''}${cfg.codes.instagram}\n${cfg.hashtag}`,
