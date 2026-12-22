@@ -21,18 +21,18 @@ async function load(){const r=await (await fetch('/api/videos')).json();cfg=r.cf
  vids.forEach((v,i)=>{const d=document.createElement('div');d.className='card';d.dataset.i=i;
   d.innerHTML=`<b>${v.name}</b>
   <label>العنوان (تيك توك ويوتيوب)</label><input class="title">
-  <label>الكابشن الأساسي (مرة وحدة)</label><textarea class="caption"></textarea>
+  <label>الكابشن الأساسي أو فكرة الفيديو بكلمتين (اتركه فاضي وكلاود بيكتب كل كابشن بصياغة مختلفة لكل منصة)</label><textarea class="caption"></textarea>
   <div class="row"><div><label>الكلمة المفتاحية للـDM</label><input class="keyword"></div><div><label>رقم الكود (OMER__) التالي 39</label><input class="code" type="number"></div></div><div class="row"><div><label>التاريخ</label><input class="date" type="date"></div><div><label>الوقت (إسطنبول)</label><input class="time" type="time" value="${cfg.time}"></div></div>
   <label>كابشن مخصص لمنصة (اختياري: تيك توك)</label><input class="ovt">
   <div class="plats"></div>`;
   box.appendChild(d);d.querySelectorAll('input,textarea').forEach(e=>e.addEventListener('input',()=>{clearTimeout(timers[i]);timers[i]=setTimeout(()=>preview(d),300)}));});}
 function read(d){const g=c=>d.querySelector('.'+c).value.trim();const v=vids[d.dataset.i];const it={video:v.path,title:g('title'),caption:g('caption'),keyword:g('keyword'),code:g('code'),date:g('date'),time:g('time'),platforms:['instagram','facebook','youtube','tiktok'],overrides:{}};if(g('ovt'))it.overrides.tiktok=g('ovt');return it}
-async function preview(d){const it=read(d);if(!it.caption){return}const c=await (await fetch('/api/captions',{method:'POST',body:JSON.stringify(it)})).json();
+async function preview(d){const it=read(d);if(!it.caption){d.querySelector('.plats').innerHTML='<div class=note>كلاود بيكتب الكابشنات</div>';return}const c=await (await fetch('/api/captions',{method:'POST',body:JSON.stringify(it)})).json();
  const names={instagram:'انستغرام',facebook:'فيسبوك (الصفحة)',youtube:'يوتيوب',tiktok:'تيك توك'};
  d.querySelector('.plats').innerHTML=Object.keys(names).map(k=>`<div><b>${names[k]}</b><pre></pre></div>`).join('');
  [...d.querySelectorAll('.plats pre')].forEach((p,i)=>p.textContent=c[Object.keys(names)[i]]);}
 async function saveJob(){const items=[...document.querySelectorAll('.card[data-i]')].map(read);
- const bad=items.find(i=>!i.caption||!i.title||!i.date);if(bad||!items.length){document.getElementById('msg').textContent='عبّي العنوان والكابشن والتاريخ لكل فيديو';return}
+ const bad=items.find(i=>!i.date);if(bad||!items.length){document.getElementById('msg').textContent='عبّي التاريخ لكل فيديو';return}
  const r=await (await fetch('/api/job',{method:'POST',body:JSON.stringify({items})})).json();
  document.getElementById('msg').innerHTML=r.ok?'<span class="ok">تمام، انحفظ. هلأ قول لكلاود بالشات: انشر</span>':'خطأ: '+r.error}
 load();
