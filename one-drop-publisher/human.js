@@ -4,8 +4,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const pause = (a = 800, b = 2200) => sleep(rnd(a, b));
 
 async function humanType(page, text) {
-  const lines = text.split('
-');
+  const lines = text.split('\n');
   for (let i = 0; i < lines.length; i++) {
     await page.keyboard.insertText(lines[i]);
     if (i < lines.length - 1) await page.keyboard.press('Enter');
