@@ -8,7 +8,10 @@ const buildCaptions = require(path.join(root, 'captions.js'));
 const send = (res, code, body, type = 'application/json; charset=utf-8') => { res.writeHead(code, { 'Content-Type': type }); res.end(typeof body === 'string' ? body : JSON.stringify(body)); };
 http.createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/') return send(res, 200, fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), 'text/html; charset=utf-8');
-  if (req.method === 'GET' && req.url === '/api/videos') {
+  if (req.method === 'GET' && req.url.startsWith('/api/videos')) {
+    const q = new URL(req.url, 'http://x').searchParams.get('dir');
+    const dropDir = q && q.trim() ? q.trim() : path.join(root, 'drop');
+    if (!fs.existsSync(dropDir)) return send(res, 200, { dropDir, cfg, videos: [], error: 'المسار مو موجود' });
     const vids = fs.readdirSync(dropDir).filter(f => /\.(mp4|mov|m4v)$/i.test(f)).map(f => ({ name: f, path: path.join(dropDir, f) }));
     return send(res, 200, { dropDir, cfg, videos: vids });
   }

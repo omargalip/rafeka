@@ -10,12 +10,12 @@ pre{white-space:pre-wrap;background:#f5f3ef;border-radius:8px;padding:8px;font-s
 </style>
 <h1>لوحة النشر الموحّد</h1>
 <p class="note">1) حط الفيديوهات بفولدر <b id="drop"></b> &nbsp; 2) عبّي الكابشن والتاريخ &nbsp; 3) «جهّز للنشر» &nbsp; 4) قول لكلاود بالشات: <b>انشر</b></p>
-<button class="s" onclick="load()">تحديث قائمة الفيديوهات</button>
+<label>مسار فولدر الفيديوهات (اتركه فاضي لفولدر drop)</label><input id="dir" placeholder="مثال: E:\\ريل 2027\\جديد"><br><br><button class="s" onclick="load()">اعرض الفيديوهات</button>
 <div id="items"></div>
 <div class="card"><button onclick="saveJob()">جهّز للنشر</button> <span id="msg"></span></div>
 <script>
 let cfg={}, vids=[], timers={};
-async function load(){const r=await (await fetch('/api/videos')).json();cfg=r.cfg;vids=r.videos;document.getElementById('drop').textContent=r.dropDir;
+async function load(){const r=await (await fetch('/api/videos?dir='+encodeURIComponent(document.getElementById('dir').value))).json();cfg=r.cfg;vids=r.videos;document.getElementById('drop').textContent=r.dropDir;if(r.error)alert(r.error);
  const box=document.getElementById('items');box.innerHTML='';
  if(!vids.length) box.innerHTML='<div class="card">ما في فيديوهات بالفولدر لسا.</div>';
  vids.forEach((v,i)=>{const d=document.createElement('div');d.className='card';d.dataset.i=i;
