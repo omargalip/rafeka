@@ -73,28 +73,26 @@ const PLATFORM_STEPS = {
   facebook_personal: 'حساب عمر الشخصي على فيسبوك (مو الصفحة). لا تنشر فوراً أبداً. افحص هل الواجهة تسمح بجدولة منشور/ريل على الحساب الشخصي؛ إن لم تسمح رجّع status "NOT_SCHEDULABLE" بدون أي نشر. إن سمحت جدوله بنفس الموعد.',
   tiktok: 'تيك توك ستوديو (tiktok.com/tiktokstudio/upload) بحساب عمر، مجدول.',
 };
-function fillFileDialog(file) {
-  return new Promise(resolve => {
-    const p = spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'filedialog.ps1'), '-Path', file], { windowsHide: true });
-    let out = ''; p.stdout.on('data', d => out += d); p.on('close', () => resolve(out.trim().split(/\r?\n/).pop() || 'ERR')); p.on('error', () => resolve('ERR'));
-  });
+// مراقب نافذة الملفات: بيشتغل بالتوازي مع كلاود، وأول ما تنفتح نافذة "فتح" تبع كروم بيعبّيها ويضغط فتح
+function watchFileDialog(file, timeoutSec = 420) {
+  let out = '';
+  const p = spawn('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(__dirname, 'filedialog.ps1'), '-Path', file, '-TimeoutSec', String(timeoutSec)], { windowsHide: true });
+  p.stdout.on('data', d => out += d);
+  const done = new Promise(resolve => { p.on('close', () => resolve(out.trim().split(/\r?\n/).pop() || 'ERR')); p.on('error', () => resolve('ERR')); });
+  return { done, kill: () => { try { p.kill(); } catch {} }, result: () => out.trim().split(/\r?\n/).pop() || '' };
 }
-const OUTJ = '{"status":"SCHEDULED|DRY_OK|FILE_DIALOG|NEEDS_FILE|NOT_SCHEDULABLE|STOP","account_seen":"","evidence":"","note":""}';
+const OUTJ = '{"status":"SCHEDULED|DRY_OK|NEEDS_FILE|NOT_SCHEDULABLE|STOP","account_seen":"","evidence":"","note":""}';
 async function publishOne(item, platformKey, dry) {
   const caps = item.captions;
   const capText = platformKey === 'facebook_personal' ? `كابشن الحساب الشخصي:\n${caps.facebook_personal || caps.facebook}` : platformKey === 'instagram_facebook' ? `كابشن انستغرام:\n${caps.instagram}\n\nكابشن فيسبوك:\n${caps.facebook}` : `الكابشن:\n${caps[platformKey]}`;
   const browser = cfg.browserDeviceId ? 'استخدم فقط متصفح عمر «رافقة» صاحب deviceId ' + cfg.browserDeviceId + ' (select_browser عليه أولاً). إن لم يكن متصلاً رجّع STOP.' : 'لم يُحدد متصفح رافقة بعد: رجّع STOP واطلب فحص الربط من صفحة الحسابات.';
-  // المرحلة 1: تحقق من الحساب وافتح نافذة اختيار الملف
-  const p1 = `${RULES}\n\nمهمة نشر واحدة (المرحلة 1 من 2). ${browser}\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالخطوات: 1) افتح صفحة الرفع/الإنشاء وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف أو ظهر تسجيل دخول: STOP). 2) اضغط مرة واحدة على زر اختيار/إضافة الفيديو حتى تنفتح نافذة اختيار الملفات تبع ويندوز، ثم لا تفعل أي شيء آخر ورجّع فوراً status "FILE_DIALOG" (البرنامج نفسه سيعبّي مسار الملف). لا تلصق كابشن ولا تضبط موعداً الآن.\nرجّع JSON فقط: ${OUTJ}`;
-  const r1 = await runClaude(p1, { chrome: true });
-  let j1; try { j1 = extractJson(r1.text); } catch (e) { return { status: 'ERROR', note: String(e.message) + ' ' + r1.err.slice(0, 200) }; }
-  if (j1.status !== 'FILE_DIALOG') return j1;
-  const fd = await fillFileDialog(item.video);
-  if (fd !== 'OK') return { status: 'NEEDS_FILE', account_seen: j1.account_seen, note: 'نافذة اختيار الملف: ' + fd };
-  // المرحلة 2: كابشن + موعد + جدولة
-  const p2 = `المرحلة 2 من 2 لنفس المهمة. البرنامج اختار الملف ${item.video} من نافذة ويندوز. 1) تأكد أن الفيديو ظهر وبدأ/اكتمل رفعه (انتظر اكتمال الرفع؛ إن لم يظهر أي فيديو رجّع NEEDS_FILE). 2) الصق الكابشن واضبط الموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n${item.thumb ? 'غلاف: إن سمحت المنصة برفع غلاف فتجاهله الآن واذكر في note أن الغلاف متاح في ' + item.thumb + '.' : ''}\n${dry ? '3) هذه تجربة: لا تضغط زر الجدولة/النشر النهائي أبداً. توقف قبله، تأكد أن الكابشن والموعد ظاهرين صح، ثم اخرج بدون حفظ (تجاهل/Discard/مغادرة) ورجّع status "DRY_OK".' : '3) جدول (لا تنشر فوراً أبداً). 4) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.'}\nرجّع JSON فقط: ${OUTJ}`;
-  const r2 = await runClaude(p2, { chrome: true, resume: r1.sid });
-  try { return extractJson(r2.text); } catch (e) { return { status: 'ERROR', note: String(e.message) + ' ' + r2.err.slice(0, 200) }; }
+  const prompt = `${RULES}\n\nمهمة نشر واحدة. ${browser}\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالفيديو (ملف محلي): ${item.video}\nالموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n\nالخطوات:\n1) افتح صفحة الرفع/الإنشاء وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف أو ظهر تسجيل دخول: STOP).\n2) اضغط مرة واحدة فقط على زر اختيار/إضافة الفيديو. ستنفتح نافذة اختيار الملفات تبع ويندوز، وبرنامج النشر نفسه سيعبّي مسار الملف ويضغط «فتح» تلقائياً خلال ثوانٍ؛ لا تحاول التعامل مع النافذة. انتظر 15 ثانية ثم تأكد أن الفيديو ظهر في الصفحة. إن لم يظهر انتظر 20 ثانية أخرى وتحقق مجدداً؛ إن لم يظهر بعدها رجّع NEEDS_FILE (لا تضغط الزر مرة ثانية ولا تلتف).\n3) انتظر اكتمال الرفع، ثم الصق الكابشن (إن كان هناك كابشنان فعّل «تخصيص المنشور لكل منصة» وضع كل كابشن بمكانه) واضبط الموعد.\n${dry ? '4) هذه تجربة: لا تضغط زر الجدولة/النشر النهائي أبداً. توقف قبله، تأكد أن الكابشن والموعد ظاهرين صح، ثم اخرج بدون حفظ (تجاهل/Discard/مغادرة) ورجّع status "DRY_OK".' : '4) جدول (لا تنشر فوراً أبداً). 5) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.'}\nرجّع JSON فقط: ${OUTJ}`;
+  const w = watchFileDialog(item.video);
+  const r = await runClaude(prompt, { chrome: true });
+  w.kill();
+  let j; try { j = extractJson(r.text); } catch (e) { j = { status: 'ERROR', note: String(e.message) + ' ' + r.err.slice(0, 200) }; }
+  j.file_dialog = w.result() || 'not_seen';
+  return j;
 }
 async function publishJob(jobId, job) {
   const log = logs[jobId] = [];
