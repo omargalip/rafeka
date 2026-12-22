@@ -11,25 +11,35 @@ const send = (res, code, body, type = 'application/json; charset=utf-8') => { re
 const { spawn } = require('child_process');
 const claudeExe = process.env.CLAUDE_EXE || path.join(process.env.USERPROFILE || '', '.local', 'bin', 'claude.exe');
 const logs = {}; // jobId -> [lines]
-function runClaude(prompt, { chrome = false, jobId = '' } = {}) {
+function runClaude(prompt, { chrome = false, resume = '' } = {}) {
   return new Promise(resolve => {
     const args = ['-p', prompt, '--output-format', 'json', '--append-system-prompt',
       'أنت تشتغل لعمر غالب. الأمان أولاً: لا تنشر من أي حساب غير حساباته، وتوقف فوراً عند أي تسجيل دخول أو كابتشا أو تحقق أو تحذير.',
       '--allowedTools', chrome ? 'mcp__claude-in-chrome' : 'Read'];
     if (chrome) args.push('--chrome');
+    if (resume) args.push('--resume', resume);
     const p = spawn(claudeExe, args, { windowsHide: true });
     let out = '', err = '';
     p.stdout.on('data', d => out += d); p.stderr.on('data', d => err += d);
-    p.on('close', code => { let text = out; try { text = JSON.parse(out).result || out; } catch {} resolve({ code, text, err }); });
+    p.on('close', code => { let text = out, sid = ''; try { const j = JSON.parse(out); text = j.result || out; sid = j.session_id || ''; } catch {} resolve({ code, text, err, sid }); });
     p.on('error', e => resolve({ code: -1, text: '', err: String(e) }));
   });
 }
 function extractJson(t) { const m = t.match(/\{[\s\S]*\}/); if (!m) throw new Error('ما رجع JSON: ' + t.slice(0, 200)); return JSON.parse(m[0]); }
 const RULES = fs.readFileSync(path.join(__dirname, '..', 'RULES.md'), 'utf8');
 async function writeCaptions(item) {
-  const prompt = `${RULES}\n\nاكتب كابشن لكل منصة لهذا الفيديو. الفكرة: ${item.idea || item.title}\nالعنوان: ${item.title}\nالكلمة المفتاحية للـDM: ${item.keyword || 'لا يوجد'}\nكود انستغرام/فيسبوك: ${item.code ? 'OMER' + item.code + ' / FBOMER' + item.code : 'لا يوجد'}\nكل منصة بصياغة مختلفة فعلاً (مو مجرد تبديل كلمات). رجّع JSON فقط بالشكل: {"instagram":"","facebook":"","facebook_personal":"","youtube":"","tiktok":""}`;
+  const prompt = `${RULES}\n\nاكتب كابشن لكل منصة لهذا الفيديو. الفكرة: ${item.idea || item.title}\nالعنوان: ${item.title}\nالكلمة المفتاحية للـDM: ${item.keyword || 'لا يوجد'}\nكود انستغرام/فيسبوك: ${item.code ? 'OMER' + item.code + ' / FBOMER' + item.code : 'لا يوجد'}\nكل منصة بصياغة مختلفة فعلاً (مو مجرد تبديل كلمات)، وبهاشتاغات مختلفة تناسب المنصة وتساعد عالانتشار (3 إلى 6)، ودائماً معها #عمر_غالب و #OmarGhaleb. رجّع JSON فقط بالشكل: {"instagram":"","facebook":"","facebook_personal":"","youtube":"","tiktok":""}`;
   const r = await runClaude(prompt);
   return extractJson(r.text);
+}
+
+let chatSid = '';
+async function chat(message) {
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
+  const prompt = (chatSid ? '' : `${RULES}\n\nأنت مساعد «نظام النشر» لعمر. بتحكي شامي باختصار ودفء. مهمتك تفهم طلبه وتحوّله لخطة نشر. تاريخ اليوم بإسطنبول: ${today}.\nدائماً رجّع JSON فقط بهالشكل: {"reply":"ردك لعمر","plan":null أو {"dir":"مسار الفولدر كما كتبه حرفياً","start_date":"YYYY-MM-DD","step_days":1,"time":"19:00"}}\n- «كل يوم» = step_days 1، «يوم إي يوم لا / كل يومين» = 2. إن لم يحدد تاريخ البداية اقترح بكرا. إن نقص المسار اسأله عنه وخلي plan = null.\n- لا تدّعي أنك نشرت شيئاً؛ النشر بيصير لما يضغط «انشر» بعد ما يشوف الكابشنات.\n\n`) + `رسالة عمر: ${message}`;
+  const r = await runClaude(prompt, { resume: chatSid });
+  if (r.sid) chatSid = r.sid;
+  try { return extractJson(r.text); } catch { return { reply: r.text || ('تعذر الاتصال بكلاود: ' + r.err.slice(0, 200)), plan: null }; }
 }
 const PLATFORM_STEPS = {
   instagram_facebook: 'ميتا بزنس سويت (business.facebook.com/latest/reels_composer?asset_id=805062826034761): ريل واحد ينزل على انستغرام @omarghalip وصفحة فيسبوك «عمر غالب» معاً (الكابشن مختلف لكل واحد: فعّل تخصيص الكابشن لكل منصة إن وُجد، وإلا نفّذه مرتين). الجدولة من أداة ميتا نفسها.',
@@ -97,6 +107,13 @@ http.createServer((req, res) => {
     let b = ''; req.on('data', d => b += d); req.on('end', () => { try { Object.assign(cfg, JSON.parse(b)); fs.writeFileSync(path.join(root, 'config.json'), JSON.stringify(cfg, null, 2)); send(res, 200, { ok: true }); } catch (e) { send(res, 400, { error: e.message }); } }); return;
   }
   if (req.method === 'GET' && req.url === '/api/rules') return send(res, 200, { rules: RULES });
+  if (req.method === 'POST' && req.url === '/api/chat') {
+    let b = ''; req.on('data', d => b += d); req.on('end', async () => { try { send(res, 200, await chat(JSON.parse(b).message)); } catch (e) { send(res, 500, { reply: 'خطأ: ' + e.message, plan: null }); } }); return;
+  }
+  if (req.method === 'GET' && req.url.startsWith('/fonts/')) {
+    const f = path.join(__dirname, 'fonts', path.basename(req.url));
+    if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'font/woff', 'Cache-Control': 'max-age=86400' }); return res.end(fs.readFileSync(f)); }
+  }
   if (req.method === 'POST' && req.url === '/api/write') {
     let b = ''; req.on('data', d => b += d); req.on('end', async () => { try { send(res, 200, await writeCaptions(JSON.parse(b))); } catch (e) { send(res, 500, { error: e.message }); } }); return;
   }
