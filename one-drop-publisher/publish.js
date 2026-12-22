@@ -1,4 +1,4 @@
-// node publish.js batch.json [--dry] [--platforms tiktok,youtube,instagram,facebook] [--only 2027-01-05]
+// node publish.js batch.json [--dry] [--auto] [--platforms tiktok,youtube,instagram,facebook] [--only 2027-01-05]
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const build = require('./captions');
@@ -8,6 +8,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf
 const a = process.argv.slice(2);
 const file = a.find(x => x.endsWith('.json')) || 'batch.json';
 const DRY = a.includes('--dry');
+const AUTO = a.includes('--auto'); // بدونها: البرنامج يعبّي كل شي ويوقف، وأنت بتضغط زر الجدولة/النشر النهائي بنفسك
 const opt = n => a.includes(n) ? a[a.indexOf(n) + 1] : null;
 const onlyP = opt('--platforms') ? opt('--platforms').split(',') : null;
 const onlyD = opt('--only');
@@ -20,7 +21,7 @@ const group = p => (p === 'instagram' || p === 'facebook') ? 'meta' : p;
 
 (async () => {
   const ctxs = {};
-  const getCtx = async g => ctxs[g] ||= await chromium.launchPersistentContext(path.join(__dirname, 'profiles', g), { channel: 'chrome', headless: false, viewport: null, ignoreDefaultArgs: ['--enable-automation'], args: ['--start-maximized'] });
+  const getCtx = async g => ctxs[g] ||= await chromium.launchPersistentContext(path.join(__dirname, 'profiles', g), { channel: 'chrome', headless: false, viewport: null, args: ['--start-maximized'] });
   let count = 0;
   for (const it of batch.items) {
     if (++count > MAX_PER_RUN) { console.log('وصلنا السقف', MAX_PER_RUN, '، كمّل بتشغيلة ثانية'); break; }
@@ -41,7 +42,7 @@ const group = p => (p === 'instagram' || p === 'facebook') ? 'meta' : p;
       try {
         const ctx = await getCtx(g);
         const arg = g === 'meta' ? { instagram: caps.instagram, facebook: caps.facebook } : caps[p];
-        const r = await require(mods[g])(ctx, it, arg, { dry: DRY, shotDir, cfg });
+        const r = await require(mods[g])(ctx, it, arg, { dry: DRY, auto: AUTO, shotDir, cfg });
         console.log(' -', p, r);
         if (!DRY) { done[key] = true; if (g === 'meta') { done[`${it.date}|${it.video}|instagram`] = done[`${it.date}|${it.video}|facebook`] = true; metaDone.add(g); } fs.writeFileSync(donePath, JSON.stringify(done, null, 2)); }
       } catch (e) { console.log(' x', p, 'فشل:', e.message); if (/^STOP/.test(e.message)) { console.log('أوقفت كل شي احتياطًا.'); for (const c of Object.values(ctxs)) await c.close().catch(() => {}); process.exit(2); } }

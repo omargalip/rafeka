@@ -42,7 +42,7 @@ async function schedule(page, item) {
   await page.keyboard.press('Escape'); await page.waitForTimeout(500);
   return (await page.locator('.scheduled-picker').first().innerText()).replace(/\s+/g, ' ');
 }
-module.exports = async function tiktok(ctx, item, caption, { dry, shotDir }) {
+module.exports = async function tiktok(ctx, item, caption, { dry, auto, shotDir }) {
   const page = await ctx.newPage();
   await page.goto('https://www.tiktok.com/tiktokstudio/upload', { waitUntil: 'domcontentloaded' });
   if (/login/.test(page.url())) throw new Error('TikTok: غير مسجّل دخول، شغّل: node login.js tiktok');
@@ -65,7 +65,9 @@ module.exports = async function tiktok(ctx, item, caption, { dry, shotDir }) {
   console.log('  tiktok schedule shown:', shown);
   await page.screenshot({ path: path.join(shotDir, `tiktok_${item.date}.png`), fullPage: true });
   if (dry) { await page.close(); return 'dry'; }
-  await page.getByRole('button', { name: L.post }).last().click({ timeout: 1200000 });
+  const postBtn = page.getByRole('button', { name: L.post }).last();
+  if (!auto) { console.log('  tiktok: جاهز. اضغط زر الجدولة بنفسك بالنافذة (البرنامج بينتظر لحد 30 دقيقة).'); await page.waitForEvent('close', { timeout: 1800000 }).catch(() => {}); return 'ينتظر ضغطتك'; }
+  await postBtn.click({ timeout: 1200000 });
   await page.waitForTimeout(10000);
   await page.close();
   return 'scheduled';

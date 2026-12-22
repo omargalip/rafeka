@@ -1,7 +1,7 @@
 // يوتيوب ستوديو. المحددات (selectors) لازم تتأكد بتجربة --dry أول مرة لأن يوتيوب بيغيّرها.
 const path = require('path');
 const { humanType, pause, assertNoBlock } = require('../human');
-module.exports = async function youtube(ctx, item, caption, { dry, shotDir, cfg }) {
+module.exports = async function youtube(ctx, item, caption, { dry, auto, shotDir, cfg }) {
   const page = await ctx.newPage();
   await page.goto('https://studio.youtube.com', { waitUntil: 'domcontentloaded' });
   if (/accounts\.google|signin/.test(page.url())) throw new Error('YouTube: غير مسجّل دخول، شغّل: node login.js youtube');
@@ -35,6 +35,7 @@ module.exports = async function youtube(ctx, item, caption, { dry, shotDir, cfg 
   await ti.click(); await ti.fill(item.time); await page.keyboard.press('Enter');
   await page.screenshot({ path: path.join(shotDir, `youtube_${item.date}.png`), fullPage: true });
   if (dry) { await page.close(); return 'dry (ما انحفظ، سكّر نافذة الرفع يدويًا أو احذف المسودة)'; }
+  if (!auto) { console.log('  youtube: جاهز. اضغط «جدولة» بنفسك (بينتظر لحد 30 دقيقة).'); await page.waitForEvent('close', { timeout: 1800000 }).catch(() => {}); return 'ينتظر ضغطتك'; }
   await page.locator('#done-button').click();
   await page.waitForTimeout(8000);
   await page.close();
