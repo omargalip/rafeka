@@ -88,6 +88,15 @@ http.createServer((req, res) => {
       } catch (e) { send(res, 400, { error: e.message }); }
     }); return;
   }
+  if (req.method === 'GET' && req.url === '/api/jobs') {
+    const list = fs.readdirSync(jobsDir).filter(f => f.endsWith('.json')).sort().reverse().slice(0, 30).map(f => { try { return JSON.parse(fs.readFileSync(path.join(jobsDir, f), 'utf8')); } catch { return null; } }).filter(Boolean);
+    return send(res, 200, { jobs: list });
+  }
+  if (req.method === 'GET' && req.url === '/api/config') return send(res, 200, cfg);
+  if (req.method === 'POST' && req.url === '/api/config') {
+    let b = ''; req.on('data', d => b += d); req.on('end', () => { try { Object.assign(cfg, JSON.parse(b)); fs.writeFileSync(path.join(root, 'config.json'), JSON.stringify(cfg, null, 2)); send(res, 200, { ok: true }); } catch (e) { send(res, 400, { error: e.message }); } }); return;
+  }
+  if (req.method === 'GET' && req.url === '/api/rules') return send(res, 200, { rules: RULES });
   if (req.method === 'POST' && req.url === '/api/write') {
     let b = ''; req.on('data', d => b += d); req.on('end', async () => { try { send(res, 200, await writeCaptions(JSON.parse(b))); } catch (e) { send(res, 500, { error: e.message }); } }); return;
   }
@@ -104,5 +113,17 @@ http.createServer((req, res) => {
   }
   if (req.method === 'GET' && req.url.startsWith('/api/log/')) return send(res, 200, { lines: logs[req.url.slice(9)] || [] });
   send(res, 404, { error: 'not found' });
-}).on('error', e => { if (e.code === 'EADDRINUSE') { console.log('النظام شغّال أصلاً.'); process.exit(0); } throw e; })
-  .listen(4717, '127.0.0.1', () => { console.log('نظام النشر جاهز: http://localhost:4717'); });
+}).on('error', e => { if (e.code === 'EADDRINUSE') { openAppWindow(); setTimeout(() => process.exit(0), 1500); return; } throw e; })
+  .listen(4717, '127.0.0.1', () => { console.log('نظام النشر جاهز'); openAppWindow(); });
+
+// نافذة برنامج مستقلة (بدون تابات ولا شريط عنوان)، ببروفايل خاص بالبرنامج، مو بروفايل رافقة
+function openAppWindow() {
+  if (process.platform !== 'win32' || process.env.NO_WINDOW) return;
+  const pf = [process.env['ProgramFiles(x86)'], process.env.ProgramFiles, process.env.LOCALAPPDATA].filter(Boolean);
+  const cands = [];
+  for (const p of pf) { cands.push(path.join(p, 'Microsoft', 'Edge', 'Application', 'msedge.exe')); cands.push(path.join(p, 'Google', 'Chrome', 'Application', 'chrome.exe')); }
+  const exe = cands.find(f => fs.existsSync(f));
+  if (!exe) return;
+  const prof = path.join(root, 'app_window');
+  spawn(exe, ['--app=http://127.0.0.1:4717', `--user-data-dir=${prof}`, '--window-size=1180,940', '--no-first-run'], { detached: true, stdio: 'ignore' }).unref();
+}
