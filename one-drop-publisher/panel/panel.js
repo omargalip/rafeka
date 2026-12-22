@@ -104,4 +104,5 @@ http.createServer((req, res) => {
   }
   if (req.method === 'GET' && req.url.startsWith('/api/log/')) return send(res, 200, { lines: logs[req.url.slice(9)] || [] });
   send(res, 404, { error: 'not found' });
-}).listen(4717, '127.0.0.1', () => { console.log('اللوحة جاهزة: http://localhost:4717'); if (process.platform==="win32") exec("start \"\" http://localhost:4717"); });
+}).on('error', e => { if (e.code === 'EADDRINUSE') { console.log('النظام شغّال أصلاً.'); process.exit(0); } throw e; })
+  .listen(4717, '127.0.0.1', () => { console.log('نظام النشر جاهز: http://localhost:4717'); });
