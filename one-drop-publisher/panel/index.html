@@ -1,37 +1,53 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>نظام النشر</title>
 <style>
-body{font-family:Tahoma,Arial,sans-serif;background:#EEEBE6;color:#111;margin:0;padding:24px;max-width:1000px;margin-inline:auto}
-h1{font-size:24px;margin:0 0 4px}.sub{color:#666;font-size:13px;margin-bottom:14px}
-.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0002}
-label{display:block;font-size:13px;margin:8px 0 3px;color:#555}input,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:8px;font:inherit}
-textarea{min-height:60px}.row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-button{background:#E00000;color:#fff;border:0;border-radius:10px;padding:11px 20px;font:inherit;cursor:pointer}button.s{background:#444}button:disabled{opacity:.5}
-pre{white-space:pre-wrap;background:#f5f3ef;border-radius:8px;padding:8px;font-size:13px;margin:4px 0}.plats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-#log{background:#111;color:#9f9;font-family:monospace;font-size:13px;min-height:90px;white-space:pre-wrap;border-radius:10px;padding:10px}
+:root{--bg:#EEEBE6;--card:#fff;--ink:#16130f;--mut:#7a746a;--red:#E00000;--line:#e4dfd7;--ok:#0a7d2c}
+@media(prefers-color-scheme:dark){:root{--bg:#141210;--card:#1e1b18;--ink:#f3efe9;--mut:#a39c90;--line:#2d2925}}
+*{box-sizing:border-box}body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:28px 20px 80px;line-height:1.6}
+.wrap{max-width:980px;margin:auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--red);display:grid;place-items:center;color:#fff;font-size:24px;font-weight:700}
+h1{font-size:26px;margin:0}.sub{color:var(--mut);font-size:13px}
+.steps{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}.step{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--mut)}.step b{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 14px #0000000d}
+.card h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:12.5px;margin:10px 0 4px;color:var(--mut)}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:transparent;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--red);outline-offset:-1px}textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:720px){.row{grid-template-columns:1fr 1fr}}
+.pick{display:flex;gap:10px}.pick input{flex:1}
+button{background:var(--red);color:#fff;border:0;border-radius:12px;padding:11px 22px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button.s{background:transparent;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.vid{display:flex;align-items:center;gap:10px;margin-bottom:6px}.num{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}.vname{font-weight:600;word-break:break-all}
+.plats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:720px){.plats{grid-template-columns:1fr}}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:4px;color:#fff}
+.ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}.fb{background:#1877f2}.fbp{background:#4a6fb0}.yt{background:#e00}.tt{background:#111;border:1px solid #444}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#msg{color:var(--mut);font-size:14px}
+#log{background:#0f0d0b;color:#9fe3a0;font-family:Consolas,monospace;font-size:13px;min-height:90px;white-space:pre-wrap;border-radius:14px;padding:12px}
+.empty{color:var(--mut);text-align:center;padding:26px}
 </style>
-<h1>نظام النشر الموحّد</h1><div class="sub">انستغرام + فيسبوك (الصفحة والحساب الشخصي) + يوتيوب شورتس + تيك توك · بتوقيت إسطنبول · كلاود بينشر من كروم رافقة</div>
-<div class="card">
- <label>مسار فولدر الفيديوهات</label><input id="dir" placeholder="E:\ريل 2027\جديد">
- <div class="row"><div><label>تاريخ أول فيديو</label><input id="d0" type="date"></div><div><label>الوقت</label><input id="t0" type="time" value="19:00"></div><div><label>كل كم يوم</label><input id="step" type="number" value="1" min="1"></div><div><label>أول رقم كود OMER</label><input id="c0" type="number" value="39"></div></div><br>
- <button class="s" onclick="load()">اعرض الفيديوهات</button>
+<div class="wrap"><header><div class="logo">ن</div><div><h1>نظام النشر الموحّد</h1><div class="sub">انستغرام · فيسبوك (الصفحة والشخصي) · يوتيوب شورتس · تيك توك — بتوقيت إسطنبول — كلاود بينشر من كروم رافقة</div></div></header>
+<div class="steps"><span class="step"><b>١</b> اختر الفيديوهات</span><span class="step"><b>٢</b> حدّد التاريخ</span><span class="step"><b>٣</b> كلاود بيكتب الكابشنات</span><span class="step"><b>٤</b> انشر</span></div>
+<div class="card"><h2>الفيديوهات والموعد</h2>
+ <label>مسار فولدر الفيديوهات (حتى 6 فيديوهات)</label><div class="pick"><input id="dir" placeholder="E:\ريل 2027\جديد"><button class="s" onclick="load()">اعرض</button></div>
+ <div class="row"><div><label>تاريخ أول فيديو</label><input id="d0" type="date"></div><div><label>الوقت</label><input id="t0" type="time" value="19:00"></div><div><label>كل كم يوم</label><input id="step" type="number" value="1" min="1"></div><div><label>أول رقم كود OMER</label><input id="c0" type="number" value="39"></div></div>
 </div>
 <div id="items"></div>
-<div class="card"><button id="bw" onclick="writeAll()">١) اكتب الكابشنات</button> &nbsp; <button id="bp" onclick="publishAll()" disabled>٢) انشر على كل المنصات</button> <span id="msg"></span></div>
-<div class="card"><b>سجل التنفيذ</b><div id="log">—</div></div>
+<div class="card bar"><button id="bw" onclick="writeAll()">اكتب الكابشنات</button><button id="bp" onclick="publishAll()" disabled>انشر على كل المنصات</button><span id="msg"></span></div>
+<div class="card"><h2>سجل التنفيذ</h2><div id="log">—</div></div></div>
 <script>
-let cfg={},vids=[],caps={};const names={instagram:'انستغرام',facebook:'فيسبوك (الصفحة)',facebook_personal:'فيسبوك (حسابك الشخصي)',youtube:'يوتيوب',tiktok:'تيك توك'};
+let cfg={},vids=[],caps={};const cls={instagram:'ig',facebook:'fb',facebook_personal:'fbp',youtube:'yt',tiktok:'tt'};const names={instagram:'انستغرام',facebook:'فيسبوك (الصفحة)',facebook_personal:'فيسبوك (حسابك الشخصي)',youtube:'يوتيوب',tiktok:'تيك توك'};
 const $=id=>document.getElementById(id);
 function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
 async function load(){const r=await (await fetch('/api/videos?dir='+encodeURIComponent($('dir').value))).json();cfg=r.cfg;vids=r.videos.slice(0,6);if(r.error)alert(r.error);
- const box=$('items');box.innerHTML='';if(!vids.length)box.innerHTML='<div class="card">ما في فيديوهات بهالمسار.</div>';
+ const box=$('items');box.innerHTML='';if(!vids.length)box.innerHTML='<div class="card empty">ما في فيديوهات بهالمسار.</div>';
  vids.forEach((v,i)=>{const d=document.createElement('div');d.className='card';d.dataset.i=i;
-  d.innerHTML=`<b>${i+1}. ${v.name}</b><div class="row"><div><label>العنوان القصير</label><input class="title"></div><div><label>كلمة الـDM</label><input class="keyword"></div><div><label>رقم الكود</label><input class="code" type="number" value="${(+$('c0').value||39)+i}"></div><div><label>التاريخ</label><input class="date" type="date" value="${$('d0').value?addDays($('d0').value,i*(+$('step').value||1)):''}"></div></div>
+  d.innerHTML=`<div class="vid"><span class="num">${i+1}</span><span class="vname">${v.name}</span></div><div class="row"><div><label>العنوان القصير</label><input class="title"></div><div><label>كلمة الـDM</label><input class="keyword"></div><div><label>رقم الكود</label><input class="code" type="number" value="${(+$('c0').value||39)+i}"></div><div><label>التاريخ</label><input class="date" type="date" value="${$('d0').value?addDays($('d0').value,i*(+$('step').value||1)):''}"></div></div>
   <label>شو بيحكي الفيديو (جملتين، وكلاود بيكتب منهم)</label><textarea class="idea"></textarea><div class="plats"></div>`;box.appendChild(d)})}
 function read(d){const g=c=>d.querySelector('.'+c).value.trim();const v=vids[d.dataset.i];return{video:v.path,title:g('title'),idea:g('idea'),keyword:g('keyword'),code:g('code'),date:g('date'),time:$('t0').value||'19:00'}}
 async function writeAll(){$('bw').disabled=true;$('msg').textContent='كلاود عم يكتب...';
  for(const d of document.querySelectorAll('.card[data-i]')){const it=read(d);if(!it.title||!it.idea){$('msg').textContent='عبّي العنوان وفكرة كل فيديو';$('bw').disabled=false;return}
   const r=await (await fetch('/api/write',{method:'POST',body:JSON.stringify(it)})).json();if(r.error){$('msg').textContent='خطأ: '+r.error;$('bw').disabled=false;return}
-  d._caps=r;d.querySelector('.plats').innerHTML=Object.keys(names).map(k=>`<div><b>${names[k]}</b><textarea data-k="${k}"></textarea></div>`).join('');
+  d._caps=r;d.querySelector('.plats').innerHTML=Object.keys(names).map(k=>`<div><span class="chip ${cls[k]}">${names[k]}</span><textarea data-k="${k}" rows="5"></textarea></div>`).join('');
   d.querySelectorAll('.plats textarea').forEach(t=>t.value=r[t.dataset.k]||'')}
  $('msg').textContent='جاهزة. عدّل إذا بدك ثم انشر.';$('bw').disabled=false;$('bp').disabled=false}
 async function publishAll(){const items=[...document.querySelectorAll('.card[data-i]')].map(d=>{const it=read(d);it.captions={};d.querySelectorAll('.plats textarea').forEach(t=>it.captions[t.dataset.k]=t.value);return it});
