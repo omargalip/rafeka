@@ -9,7 +9,7 @@ button{background:#E00000;color:#fff;border:0;border-radius:10px;padding:11px 20
 pre{white-space:pre-wrap;background:#f5f3ef;border-radius:8px;padding:8px;font-size:13px;margin:4px 0}.plats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 #log{background:#111;color:#9f9;font-family:monospace;font-size:13px;min-height:90px;white-space:pre-wrap;border-radius:10px;padding:10px}
 </style>
-<h1>نظام النشر الموحّد</h1><div class="sub">انستغرام + فيسبوك + يوتيوب شورتس + تيك توك · بتوقيت إسطنبول · كلاود بينشر من كروم رافقة</div>
+<h1>نظام النشر الموحّد</h1><div class="sub">انستغرام + فيسبوك (الصفحة والحساب الشخصي) + يوتيوب شورتس + تيك توك · بتوقيت إسطنبول · كلاود بينشر من كروم رافقة</div>
 <div class="card">
  <label>مسار فولدر الفيديوهات</label><input id="dir" placeholder="E:\ريل 2027\جديد">
  <div class="row"><div><label>تاريخ أول فيديو</label><input id="d0" type="date"></div><div><label>الوقت</label><input id="t0" type="time" value="19:00"></div><div><label>كل كم يوم</label><input id="step" type="number" value="1" min="1"></div><div><label>أول رقم كود OMER</label><input id="c0" type="number" value="39"></div></div><br>
@@ -19,7 +19,7 @@ pre{white-space:pre-wrap;background:#f5f3ef;border-radius:8px;padding:8px;font-s
 <div class="card"><button id="bw" onclick="writeAll()">١) اكتب الكابشنات</button> &nbsp; <button id="bp" onclick="publishAll()" disabled>٢) انشر على كل المنصات</button> <span id="msg"></span></div>
 <div class="card"><b>سجل التنفيذ</b><div id="log">—</div></div>
 <script>
-let cfg={},vids=[],caps={};const names={instagram:'انستغرام',facebook:'فيسبوك (الصفحة)',youtube:'يوتيوب',tiktok:'تيك توك'};
+let cfg={},vids=[],caps={};const names={instagram:'انستغرام',facebook:'فيسبوك (الصفحة)',facebook_personal:'فيسبوك (حسابك الشخصي)',youtube:'يوتيوب',tiktok:'تيك توك'};
 const $=id=>document.getElementById(id);
 function addDays(s,n){const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
 async function load(){const r=await (await fetch('/api/videos?dir='+encodeURIComponent($('dir').value))).json();cfg=r.cfg;vids=r.videos.slice(0,6);if(r.error)alert(r.error);

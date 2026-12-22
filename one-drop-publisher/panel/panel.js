@@ -27,19 +27,20 @@ function runClaude(prompt, { chrome = false, jobId = '' } = {}) {
 function extractJson(t) { const m = t.match(/\{[\s\S]*\}/); if (!m) throw new Error('ما رجع JSON: ' + t.slice(0, 200)); return JSON.parse(m[0]); }
 const RULES = fs.readFileSync(path.join(__dirname, '..', 'RULES.md'), 'utf8');
 async function writeCaptions(item) {
-  const prompt = `${RULES}\n\nاكتب كابشن لكل منصة لهذا الفيديو. الفكرة: ${item.idea || item.title}\nالعنوان: ${item.title}\nالكلمة المفتاحية للـDM: ${item.keyword || 'لا يوجد'}\nكود انستغرام/فيسبوك: ${item.code ? 'OMER' + item.code + ' / FBOMER' + item.code : 'لا يوجد'}\nكل منصة بصياغة مختلفة فعلاً (مو مجرد تبديل كلمات). رجّع JSON فقط بالشكل: {"instagram":"","facebook":"","youtube":"","tiktok":""}`;
+  const prompt = `${RULES}\n\nاكتب كابشن لكل منصة لهذا الفيديو. الفكرة: ${item.idea || item.title}\nالعنوان: ${item.title}\nالكلمة المفتاحية للـDM: ${item.keyword || 'لا يوجد'}\nكود انستغرام/فيسبوك: ${item.code ? 'OMER' + item.code + ' / FBOMER' + item.code : 'لا يوجد'}\nكل منصة بصياغة مختلفة فعلاً (مو مجرد تبديل كلمات). رجّع JSON فقط بالشكل: {"instagram":"","facebook":"","facebook_personal":"","youtube":"","tiktok":""}`;
   const r = await runClaude(prompt);
   return extractJson(r.text);
 }
 const PLATFORM_STEPS = {
   instagram_facebook: 'ميتا بزنس سويت (business.facebook.com/latest/reels_composer?asset_id=805062826034761): ريل واحد ينزل على انستغرام @omarghalip وصفحة فيسبوك «عمر غالب» معاً (الكابشن مختلف لكل واحد: فعّل تخصيص الكابشن لكل منصة إن وُجد، وإلا نفّذه مرتين). الجدولة من أداة ميتا نفسها.',
   youtube: 'يوتيوب ستوديو لقناة @Omargalip (UClboDMgAGYiGNfZ6c3fTrRg) كـShorts مجدولة.',
+  facebook_personal: 'حساب عمر الشخصي على فيسبوك (مو الصفحة). لا تنشر فوراً أبداً. افحص هل الواجهة تسمح بجدولة منشور/ريل على الحساب الشخصي؛ إن لم تسمح رجّع status "NOT_SCHEDULABLE" بدون أي نشر. إن سمحت جدوله بنفس الموعد.',
   tiktok: 'تيك توك ستوديو (tiktok.com/tiktokstudio/upload) بحساب عمر، مجدول.',
 };
 async function publishOne(item, platformKey) {
   const caps = item.captions;
-  const capText = platformKey === 'instagram_facebook' ? `كابشن انستغرام:\n${caps.instagram}\n\nكابشن فيسبوك:\n${caps.facebook}` : `الكابشن:\n${caps[platformKey]}`;
-  const prompt = `${RULES}\n\nمهمة نشر واحدة. استخدم متصفح كروم «رافقة» فقط (select_browser على متصفح رافقة؛ إن وُجد أكثر من متصفح اختره هو).\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالفيديو (ملف محلي): ${item.video}\nالموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n\nالخطوات: 1) افتح المنصة وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف: STOP). 2) ارفع الملف المحلي؛ إن لم تستطع إرفاقه بطرق المتصفح العادية رجّع status "NEEDS_FILE" ولا تحاول التفافاً. 3) الصق الكابشن واضبط الموعد. 4) جدول (لا تنشر فوراً). 5) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.\nرجّع JSON فقط: {"status":"SCHEDULED|NEEDS_FILE|STOP","account_seen":"","evidence":"","note":""}`;
+  const capText = platformKey === 'facebook_personal' ? `كابشن الحساب الشخصي:\n${caps.facebook_personal || caps.facebook}` : platformKey === 'instagram_facebook' ? `كابشن انستغرام:\n${caps.instagram}\n\nكابشن فيسبوك:\n${caps.facebook}` : `الكابشن:\n${caps[platformKey]}`;
+  const prompt = `${RULES}\n\nمهمة نشر واحدة. استخدم متصفح كروم «رافقة» فقط (select_browser على متصفح رافقة؛ إن وُجد أكثر من متصفح اختره هو).\nالمنصة: ${PLATFORM_STEPS[platformKey]}\nالفيديو (ملف محلي): ${item.video}\nالموعد: ${item.date} الساعة ${item.time} بتوقيت إسطنبول.\n${capText}\n\nالخطوات: 1) افتح المنصة وتأكد من اسم الحساب/القناة/الصفحة أنه حساب عمر (إن اختلف: STOP). 2) ارفع الملف المحلي؛ إن لم تستطع إرفاقه بطرق المتصفح العادية رجّع status "NEEDS_FILE" ولا تحاول التفافاً. 3) الصق الكابشن واضبط الموعد. 4) جدول (لا تنشر فوراً). 5) تأكد بالقراءة من الصفحة أن الجدولة ظهرت بالتاريخ والوقت الصحيحين.\nرجّع JSON فقط: {"status":"SCHEDULED|NEEDS_FILE|NOT_SCHEDULABLE|STOP","account_seen":"","evidence":"","note":""}`;
   const r = await runClaude(prompt, { chrome: true });
   try { return extractJson(r.text); } catch (e) { return { status: 'ERROR', note: String(e.message) + ' ' + r.err.slice(0, 200) }; }
 }
@@ -48,13 +49,14 @@ async function publishJob(jobId, job) {
   const say = m => { log.push(`${new Date().toLocaleTimeString()} ${m}`); };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (const [n, item] of job.items.entries()) {
-    for (const pk of (item.platforms_keys || ['instagram_facebook', 'youtube', 'tiktok'])) {
+    for (const pk of (item.platforms_keys || ['instagram_facebook', 'facebook_personal', 'youtube', 'tiktok'])) {
       say(`فيديو ${n + 1}: ${pk} ...`);
       const r = await publishOne(item, pk);
       say(`  → ${r.status} ${r.account_seen || ''} ${r.note || ''}`);
       job.results = job.results || []; job.results.push({ video: item.video, platform: pk, ...r });
       fs.writeFileSync(path.join(jobsDir, jobId + '.json'), JSON.stringify(job, null, 2));
-      if (r.status === 'STOP' || r.status === 'ERROR') { say('وقفت كل شي احتياطاً. راجع الرسالة أعلاه.'); return; }
+      if (r.status === 'NOT_SCHEDULABLE' || r.status === 'NEEDS_FILE') { say('  تنبيه: ' + pk + ' يحتاج خطوة يدوية منك.'); }
+      else if (r.status === 'STOP' || r.status === 'ERROR') { say('وقفت كل شي احتياطاً. راجع الرسالة أعلاه.'); return; }
       await sleep(30000 + Math.random() * 60000); // فاصل بين المنصات
     }
     await sleep(120000 + Math.random() * 180000); // فاصل بين الفيديوهات
