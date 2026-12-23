@@ -32,8 +32,8 @@ module.exports = async function meta(ctx, item, caps, { dry, auto, shotDir }) {
   await chooser.setFiles(item.video);
   const nextBtn = () => page.getByRole('button', { name: /^(Next|التالي)$/ }).last();
   let uploaded = false;
-  for (let i = 0; i < 100 && !uploaded; i++) { await page.waitForTimeout(3000); uploaded = await nextBtn().isEnabled().catch(() => false); }
-  if (!uploaded) return { status: 'ERROR', note: 'الرفع ما خلص خلال 5 دقايق' };
+  for (let i = 0; i < 600 && !uploaded; i++) { await page.waitForTimeout(3000); uploaded = await nextBtn().isEnabled().catch(() => false); }
+  if (!uploaded) return { status: 'ERROR', note: 'الرفع ما خلص خلال 30 دقيقة' };
   await pause(1500, 2500);
   await assertNoBlock(page, 'meta');
 
