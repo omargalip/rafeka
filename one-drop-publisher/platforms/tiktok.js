@@ -64,6 +64,9 @@ module.exports = async function tiktok(ctx, item, caption, { dry, auto, shotDir 
   const shown = await schedule(page, item);
   console.log('  tiktok schedule shown:', shown);
   await page.screenshot({ path: path.join(shotDir, `tiktok_${item.date}.png`), fullPage: true });
+  // تأكيد الحساب قبل أي جدولة: لازم يظهر اسم عمر بالصفحة
+  const who = await page.evaluate(() => document.body.innerText);
+  if (!/عمر غالب|omarghaleb/i.test(who)) throw new Error('STOP: حساب تيك توك الظاهر مو حساب عمر غالب');
   if (dry) { await page.close(); return 'dry'; }
   const postBtn = page.getByRole('button', { name: L.post }).last();
   if (!auto) { console.log('  tiktok: جاهز. اضغط زر الجدولة بنفسك بالنافذة (البرنامج بينتظر لحد 30 دقيقة).'); await page.waitForEvent('close', { timeout: 1800000 }).catch(() => {}); return 'ينتظر ضغطتك'; }
