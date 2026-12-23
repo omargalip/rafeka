@@ -155,6 +155,7 @@ http.createServer((req, res) => {
     const list = fs.readdirSync(jobsDir).filter(f => f.endsWith('.json')).sort().reverse().slice(0, 30).map(f => { try { return JSON.parse(fs.readFileSync(path.join(jobsDir, f), 'utf8')); } catch { return null; } }).filter(Boolean);
     return send(res, 200, { jobs: list });
   }
+  if (req.method === 'POST' && req.url === '/api/open-youtube') { require('child_process').spawn('cmd', ['/c', 'start', '', 'chrome', 'https://studio.youtube.com/channel/UClboDMgAGYiGNfZ6c3fTrRg/videos/upload?d=ud'], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); return send(res, 200, { ok: true }); }
   if (req.method === 'GET' && req.url === '/api/taken') return send(res, 200, takenDates());
   if (req.method === 'GET' && req.url === '/api/config') return send(res, 200, cfg);
   if (req.method === 'POST' && req.url === '/api/config') {
