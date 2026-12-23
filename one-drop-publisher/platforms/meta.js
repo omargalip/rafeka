@@ -21,6 +21,8 @@ module.exports = async function meta(ctx, item, caps, { dry, auto, shotDir }) {
   await pause(3000, 5000);
   if (/login|checkpoint/.test(page.url())) return { status: 'STOP', note: 'ميتا تطلب تسجيل دخول/تحقق في بروفايل النظام' };
   await assertNoBlock(page, 'meta');
+  // انتظر ظهور اسم الحساب (الصفحة أحياناً بتتأخر بالتحميل) قبل الحكم
+  await page.waitForFunction(() => /عمر غالب/.test(document.body.innerText) && /omarghalip/i.test(document.body.innerText), null, { timeout: 45000 }).catch(() => {});
   const body = await page.locator('body').innerText();
   if (!/عمر غالب/.test(body) || !/omarghalip/i.test(body)) return { status: 'STOP', note: 'الحساب الظاهر ليس «عمر غالب / omarghalip»' };
 
@@ -54,7 +56,9 @@ module.exports = async function meta(ctx, item, caps, { dry, auto, shotDir }) {
   if (customized) {
     await page.getByRole('tab', { name: 'Facebook' }).click(); await page.waitForTimeout(600); fbText = await box().innerText();
     await page.getByRole('tab', { name: 'Instagram' }).click(); await page.waitForTimeout(600); igText = await box().innerText();
-    if (fbText.trim() !== caps.facebook.trim() || igText.trim() !== caps.instagram.trim()) return { status: 'ERROR', account_seen: 'عمر غالب + omarghalip', note: `الكابشن المقروء ما يطابق: FB="${fbText}" IG="${igText}"` };
+    // ميتا بتعرض السطر الفاضي كعدة أسطر: قارن بعد توحيد الأسطر الفاضية
+    const norm = t => t.replace(/\r/g, '').replace(/[ \t\u00a0]+\n/g, '\n').replace(/\n{2,}/g, '\n').trim();
+    if (norm(fbText) !== norm(caps.facebook) || norm(igText) !== norm(caps.instagram)) return { status: 'ERROR', account_seen: 'عمر غالب + omarghalip', note: `الكابشن المقروء ما يطابق: FB="${fbText}" IG="${igText}"` };
   }
   await shot('1_create');
 
