@@ -96,6 +96,16 @@ async function publishOne(item, platformKey, dry) {
   let j; try { j = extractJson(r.text); } catch (e) { j = { status: 'ERROR', note: String(e.message) + ' ' + r.err.slice(0, 200) }; }
   return j;
 }
+function withOwnSessions(acc) {
+  // ميتا وتيك توك بيشتغلوا من نافذة النظام الخاصة، مو من كروم: الحالة من آخر تشغيل ناجح
+  const last = {};
+  for (const f of fs.readdirSync(jobsDir).filter(f => f.endsWith('.json')).sort()) {
+    try { const j = JSON.parse(fs.readFileSync(path.join(jobsDir, f), 'utf8')); for (const r of j.results || []) if (['DRY_OK', 'SCHEDULED'].includes(r.status)) last[r.platform] = f.slice(0, 10); } catch {}
+  }
+  const set = (k, pk) => { if (last[pk]) acc[k] = { ok: true, seen: 'جلسة النظام الخاصة · آخر تشغيل ناجح ' + last[pk] }; };
+  set('tiktok', 'tiktok'); set('instagram', 'instagram_facebook'); set('facebook', 'instagram_facebook');
+  return acc;
+}
 function takenDates() {
   const t = {};
   try { Object.assign(t, JSON.parse(fs.readFileSync(path.join(root, 'reserved.json'), 'utf8'))); } catch {}
@@ -169,8 +179,8 @@ http.createServer((req, res) => {
     const f = path.join(__dirname, 'fonts', path.basename(req.url));
     if (fs.existsSync(f)) { res.writeHead(200, { 'Content-Type': 'font/woff', 'Cache-Control': 'max-age=86400' }); return res.end(fs.readFileSync(f)); }
   }
-  if (req.method === 'GET' && req.url === '/api/accounts') return send(res, 200, fs.existsSync(accFile) ? JSON.parse(fs.readFileSync(accFile, 'utf8')) : {});
-  if (req.method === 'POST' && req.url === '/api/accounts/check') { checkAccounts().then(j => send(res, 200, j)).catch(e => send(res, 500, { error: e.message })); return; }
+  if (req.method === 'GET' && req.url === '/api/accounts') return send(res, 200, withOwnSessions(fs.existsSync(accFile) ? JSON.parse(fs.readFileSync(accFile, 'utf8')) : {}));
+  if (req.method === 'POST' && req.url === '/api/accounts/check') { checkAccounts().then(j => send(res, 200, withOwnSessions(j))).catch(e => send(res, 500, { error: e.message })); return; }
   if (req.method === 'POST' && req.url === '/api/thumb') {
     let b = ''; req.on('data', d => b += d); req.on('end', async () => { try { send(res, 200, { thumb: await makeThumb(JSON.parse(b).video) }); } catch (e) { send(res, 400, { error: e.message }); } }); return;
   }
