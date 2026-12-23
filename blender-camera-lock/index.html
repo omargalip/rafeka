@@ -194,13 +194,13 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 <section class="sec" id="connect">
  <div class="rh"><span class="num">٢</span><div><h2>اربط كلود مع بلندر (مرة وحدة)</h2><p class="en">CONNECT</p></div></div>
  <ol class="steps">
-  <li>نزّل بلندر مجاناً (الإصدار 3.0 أو أحدث): <a href="https://www.blender.org/download/" target="_blank" rel="noopener">blender.org/download</a></li>
-  <li>نزّل Claude Desktop، وسجّل دخول.</li>
-  <li>على ويندوز، ثبّت أداة <bdi dir="ltr"><b>uv</b></bdi> بفتح PowerShell ولصق هالأمر:</li>
+  <li><span>نزّل بلندر مجاناً (الإصدار 3.0 أو أحدث): <a href="https://www.blender.org/download/" target="_blank" rel="noopener">blender.org/download</a></span></li>
+  <li><span>نزّل Claude Desktop، وسجّل دخول.</span></li>
+  <li><span>على ويندوز، ثبّت أداة <bdi dir="ltr"><b>uv</b></bdi> بفتح PowerShell ولصق هالأمر:</span></li>
  </ol>
  <div class="url"><code>winget install --id=astral-sh.uv -e</code><button class="copy" type="button">نسخ</button></div>
  <ol class="steps" style="counter-reset:s 3">
-  <li>بتطبيق Claude: <bdi dir="ltr">Settings ← Developer ← Edit Config</bdi>، وحط هالإعداد بملف <bdi dir="ltr"><code>claude_desktop_config.json</code></bdi>:</li>
+  <li><span>افتح تطبيق Claude ثم <bdi dir="ltr">Settings</bdi> ثم <bdi dir="ltr">Developer</bdi> ثم <bdi dir="ltr">Edit Config</bdi>، وبالملف اللي بيفتح حط هالإعداد:</span></li>
  </ol>
  <div class="prompt"><div class="bar"><span>إعداد الربط</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">{
   "mcpServers": {
@@ -211,13 +211,13 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
   }
 }</pre></div>
  <ol class="steps" style="counter-reset:s 4">
-  <li>ثبّت إضافة بلندر بهالأمر:</li>
+  <li><span>ثبّت إضافة بلندر بهالأمر:</span></li>
  </ol>
  <div class="url"><code>uvx mcp-for-blender install-addon</code><button class="copy" type="button">نسخ</button></div>
  <ol class="steps" style="counter-reset:s 5">
-  <li>بلندر: Edit ← Preferences ← Add-ons، وفعّل «MCP for Blender».</li>
-  <li>سكّر Claude Desktop وافتحه من جديد.</li>
-  <li>ببلندر اكبس <bdi dir="ltr"><b>N</b></bdi> بنافذة العرض، افتح تبويب <bdi dir="ltr">MCP for Blender</bdi>، واكبس <bdi dir="ltr"><b>Connect to Claude</b></bdi> (و<bdi dir="ltr">Start MCP Server</bdi> إذا ما اشتغل).</li>
+  <li><span>بلندر: Edit ← Preferences ← Add-ons، وفعّل «MCP for Blender».</span></li>
+  <li><span>سكّر Claude Desktop وافتحه من جديد.</span></li>
+  <li><span>ببلندر اكبس <bdi dir="ltr"><b>N</b></bdi> بنافذة العرض، افتح تبويب <bdi dir="ltr">MCP for Blender</bdi>، واكبس <bdi dir="ltr"><b>Connect to Claude</b></bdi> (و<bdi dir="ltr">Start MCP Server</bdi> إذا ما اشتغل).</span></li>
  </ol>
  <p class="gold"><b>اختصار:</b> الأمر <code dir="ltr">uvx mcp-for-blender setup</code> بيعمل الخطوات 3 لـ 5 لحاله حسب المصدر. شغّل نسخة وحدة بس من الخادم.</p>
  <p class="src">المصدر: <a href="https://github.com/ahujasid/blender-mcp" target="_blank" rel="noopener">github.com/ahujasid/blender-mcp</a>. الأسماء والخطوات ممكن تتغير، ارجع للصفحة إذا ما اشتغل معك.</p>
@@ -237,10 +237,10 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 <section class="sec" id="hf">
  <div class="rh"><span class="num">٤</span><div><h2>أعطي المشهد لهيغزفيلد</h2><p class="en">HIGGSFIELD</p></div></div>
  <ol class="steps">
-  <li>افتح هيغزفيلد وابدأ توليد فيديو من صورة أو فيديو مرجعي.</li>
-  <li>ارفع فيديو المعاينة (أو أول فريم منه) كمرجع للأماكن والحركة.</li>
-  <li>اكتب البرومبت: حدد الحركة نفسها، واوصف الشكل الحقيقي مكان المكعبات.</li>
-  <li>قارن النتيجة مع المعاينة. إذا ابتعدت، كرر وشدّد بالبرومبت على نفس الحركة والتأطير.</li>
+  <li><span>افتح هيغزفيلد وابدأ توليد فيديو من صورة أو فيديو مرجعي.</span></li>
+  <li><span>ارفع فيديو المعاينة (أو أول فريم منه) كمرجع للأماكن والحركة.</span></li>
+  <li><span>اكتب البرومبت: حدد الحركة نفسها، واوصف الشكل الحقيقي مكان المكعبات.</span></li>
+  <li><span>قارن النتيجة مع المعاينة. إذا ابتعدت، كرر وشدّد بالبرومبت على نفس الحركة والتأطير.</span></li>
  </ol>
  <div class="prompt"><div class="bar"><span>برومبت هيغزفيلد (غيّر الأقواس)</span><button class="copy" type="button">نسخ</button></div><pre class="ltr">Follow the attached reference video exactly. Keep the same layout of objects and the exact same camera movement: [slow dolly-in toward the table], same speed, same framing, no cuts. Replace the grey blocks with: [describe real look: a cozy wooden room, warm evening light, a woman in a red coat standing by the table]. Cinematic, realistic.</pre></div>
  <div class="warn"><b>انتبه</b>
