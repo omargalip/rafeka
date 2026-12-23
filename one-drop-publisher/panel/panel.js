@@ -36,7 +36,7 @@ async function writeCaptions(item) {
 let chatSid = '';
 async function chat(message) {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' });
-  const prompt = (chatSid ? '' : `${RULES}\n\nأنت مساعد «نظام النشر» لعمر. بتحكي شامي باختصار ودفء. مهمتك تفهم طلبه وتحوّله لخطة نشر. تاريخ اليوم بإسطنبول: ${today}.\nدائماً رجّع JSON فقط بهالشكل: {"reply":"ردك لعمر","plan":null أو {"dir":"مسار الفولدر كما كتبه حرفياً","start_date":"YYYY-MM-DD","step_days":1,"time":"19:00"}}\n- «كل يوم» = step_days 1، «يوم إي يوم لا / كل يومين» = 2. إن لم يحدد تاريخ البداية اقترح بكرا. إن نقص المسار اسأله عنه وخلي plan = null.\n- لا تدّعي أنك نشرت شيئاً؛ النشر بيصير لما يضغط «انشر» بعد ما يشوف الكابشنات.\n\n`) + `رسالة عمر: ${message}`;
+  const prompt = (chatSid ? '' : `${RULES}\n\nأنت مساعد «نظام النشر» لعمر. بتحكي شامي باختصار ودفء. مهمتك تفهم طلبه وتحوّله لخطة نشر. تاريخ اليوم بإسطنبول: ${today}.\nدائماً رجّع JSON فقط بهالشكل: {"reply":"ردك لعمر","plan":null أو {"dir":"مسار الفولدر كما كتبه حرفياً","start_date":"YYYY-MM-DD","step_days":1,"time":"19:00"}}\n- «كل يوم» = step_days 1، «يوم إي يوم لا / كل يومين» = 2. إن لم يحدد تاريخ البداية اقترح بكرا. إن نقص المسار اسأله عنه وخلي plan = null.\n- لا تدّعي أنك نشرت شيئاً؛ النشر بيصير لما يضغط «انشر» بعد ما يشوف الكابشنات.\n\n`) + `الأيام المأخوذة سابقاً (لا تقترحها أبداً): ${Object.keys(takenDates()).sort().join(', ')}\nرسالة عمر: ${message}`;
   const r = await runClaude(prompt, { resume: chatSid });
   if (r.sid) chatSid = r.sid;
   try { return extractJson(r.text); } catch { return { reply: r.text || ('تعذر الاتصال بكلاود: ' + r.err.slice(0, 200)), plan: null }; }
@@ -96,6 +96,17 @@ async function publishOne(item, platformKey, dry) {
   let j; try { j = extractJson(r.text); } catch (e) { j = { status: 'ERROR', note: String(e.message) + ' ' + r.err.slice(0, 200) }; }
   return j;
 }
+function takenDates() {
+  const t = {};
+  try { Object.assign(t, JSON.parse(fs.readFileSync(path.join(root, 'reserved.json'), 'utf8'))); } catch {}
+  for (const f of fs.readdirSync(jobsDir).filter(f => f.endsWith('.json'))) {
+    try {
+      const j = JSON.parse(fs.readFileSync(path.join(jobsDir, f), 'utf8'));
+      for (const r of j.results || []) if (r.status === 'SCHEDULED' && r.date) t[r.date] = 'مجدول من النظام: ' + (r.title || r.video || '');
+    } catch {}
+  }
+  return t;
+}
 async function publishJob(jobId, job) {
   const log = logs[jobId] = [];
   const say = m => { log.push(`${new Date().toLocaleTimeString()} ${m}`); };
@@ -105,7 +116,7 @@ async function publishJob(jobId, job) {
       say(`فيديو ${n + 1}: ${pk} ...`);
       const r = await publishOne(item, pk, job.dry);
       say(`  → ${r.status} ${r.account_seen || ''} ${r.note || ''}`);
-      job.results = job.results || []; job.results.push({ video: item.video, platform: pk, ...r });
+      job.results = job.results || []; job.results.push({ video: item.video, title: item.title, date: item.date, platform: pk, ...r });
       fs.writeFileSync(path.join(jobsDir, jobId + '.json'), JSON.stringify(job, null, 2));
       if (r.status === 'NOT_SCHEDULABLE' || r.status === 'NEEDS_FILE') { say('  تنبيه: ' + pk + ' يحتاج خطوة يدوية منك.'); }
       else if (r.status === 'STOP' || r.status === 'ERROR') { say('وقفت كل شي احتياطاً. راجع الرسالة أعلاه.'); return; }
@@ -144,6 +155,7 @@ http.createServer((req, res) => {
     const list = fs.readdirSync(jobsDir).filter(f => f.endsWith('.json')).sort().reverse().slice(0, 30).map(f => { try { return JSON.parse(fs.readFileSync(path.join(jobsDir, f), 'utf8')); } catch { return null; } }).filter(Boolean);
     return send(res, 200, { jobs: list });
   }
+  if (req.method === 'GET' && req.url === '/api/taken') return send(res, 200, takenDates());
   if (req.method === 'GET' && req.url === '/api/config') return send(res, 200, cfg);
   if (req.method === 'POST' && req.url === '/api/config') {
     let b = ''; req.on('data', d => b += d); req.on('end', () => { try { Object.assign(cfg, JSON.parse(b)); fs.writeFileSync(path.join(root, 'config.json'), JSON.stringify(cfg, null, 2)); send(res, 200, { ok: true }); } catch (e) { send(res, 400, { error: e.message }); } }); return;
@@ -173,6 +185,9 @@ http.createServer((req, res) => {
       try {
         const data = JSON.parse(b); const id = new Date().toISOString().replace(/[:.]/g, '-');
         data.items.forEach(it => { it.time ||= cfg.time; });
+        const taken = takenDates(), seen = {};
+        const clash = data.items.filter(it => { const c = taken[it.date] || seen[it.date]; seen[it.date] = 'مكرر بنفس الدفعة'; return c; }).map(it => it.date + ': ' + (taken[it.date] || 'مكرر بنفس الدفعة'));
+        if (clash.length && !data.dry && !data.force) return send(res, 409, { error: 'في مواعيد مأخوذة سابقاً، غيّر التاريخ: ' + clash.join(' | '), clash });
         const job = { id, status: 'running', dry: !!data.dry, items: data.items };
         fs.writeFileSync(path.join(jobsDir, id + '.json'), JSON.stringify(job, null, 2));
         publishJob(id, job); send(res, 200, { ok: true, id });

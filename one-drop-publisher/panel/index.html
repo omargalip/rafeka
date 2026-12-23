@@ -98,7 +98,7 @@ async function writeAll(){const cards=[...document.querySelectorAll('.card[data-
 async function publishAll(){const items=[...document.querySelectorAll('.card[data-i]')].map(d=>{const it=read(d);it.captions={};d.querySelectorAll('.plats textarea').forEach(t=>it.captions[t.dataset.k]=t.value);return it});
  if(items.some(i=>!i.date)){$('msg').textContent='ناقص تاريخ';return}
  if(!confirm(($('dry').checked?'تجربة بدون جدولة فعلية لـ ':'بدّي أجدول ')+items.length+' فيديو على كل المنصات. متأكد؟'))return;
- $('bp').disabled=true;const r=await J('/api/publish',{method:'POST',body:JSON.stringify({items,dry:$('dry').checked})});if(!r.ok){$('msg').textContent=r.error;return}
+ $('bp').disabled=true;const r=await J('/api/publish',{method:'POST',body:JSON.stringify({items,dry:$('dry').checked})});if(!r.ok){$('msg').textContent=r.error;$('bp').disabled=false;return}
  $('msg').textContent='بدأ التنفيذ بالخلفية...';const t=setInterval(async()=>{const l=await J('/api/log/'+r.id);$('log').textContent=l.lines.join('\n')||'—';if(l.lines.some(x=>/خلص\.|وقفت/.test(x))){clearInterval(t);$('msg').textContent='انتهى. شوف «الجدول والسجل».'}},4000)}
 async function loadJobs(){const r=await J('/api/jobs');const rows=[];r.jobs.forEach(j=>(j.items||[]).forEach(it=>{const res=(j.results||[]).filter(x=>x.video==it.video);const name=it.video.split(/[\\/]/).pop();
   const cells=Object.keys(pnames).map(p=>{const x=res.find(y=>y.platform==p);const c=!x?'wait':(x.status=='SCHEDULED'||x.status=='DRY_OK')?'ok':'bad';const t=!x?'بالانتظار':x.status=='SCHEDULED'?'مجدول':x.status=='DRY_OK'?'تجربة ناجحة':x.status=='NEEDS_FILE'?'بدو رفع يدوي':x.status=='NOT_SCHEDULABLE'?'ما بيتجدول':'وقف';return `<td><span class="st ${c}">${t}</span></td>`}).join('');
