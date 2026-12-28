@@ -10,10 +10,10 @@
 @font-face{font-family:'Expo';src:url('fonts/expo-medium.ttf') format('truetype');font-weight:500;font-display:swap}
 @font-face{font-family:'Expo';src:url('fonts/expo-bold.otf') format('opentype');font-weight:700;font-display:swap}
 :root{
-  --bg:#0B0B0C; --bg2:#121214; --panel:#18181B; --line:#2A2A2F; --line2:#3A3A41;
-  --fg:#F5F1EE; --muted:#C4BCB4; --dim:#8C857F;
-  --red:#E3262D; --red2:#A8201A; --gold:#E3B23C; --teal:#2A8C85; --sky:#5BA7D6; --violet:#7A6CF5;
-  --ok:#3CB371; --warn:#E3B23C; --bad:#E3262D;
+  --bg:#140E0A; --bg2:#1D140E; --panel:#1D140E; --line:#4A3322; --line2:#5A4130;
+  --fg:#F7ECDE; --muted:#C9B8A4; --dim:#A8957F;
+  --red:#F0965C; --red2:#C97640; --gold:#E3B23C; --teal:#2A8C85; --sky:#5BA7D6; --violet:#7A6CF5;
+  --ok:#3CB371; --warn:#E3B23C; --bad:#F0965C;
   --display:'Camel','Cairo',system-ui,sans-serif;
   --body:'Expo','Cairo',system-ui,sans-serif;
   color-scheme:dark;
@@ -34,11 +34,11 @@ p{margin:0}
 .brand{display:flex;align-items:center;gap:10px}
 .brand b{font-family:var(--display);font-size:1.05rem}
 .brand small{color:var(--dim);font-size:.8rem}
-.mark{width:34px;height:34px;border-radius:8px;background:var(--red);display:grid;place-items:center;font-family:var(--display);font-size:1.1rem;color:#fff}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--red);display:grid;place-items:center;font-family:var(--display);font-size:1.1rem;color:#140E0A}
 .counter{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
 .chapters{display:flex;gap:8px;overflow-x:auto;padding-block:8px 12px;scrollbar-width:thin}
 .chapters button{flex:0 0 auto;border:1px solid var(--line);background:var(--bg2);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:500}
-.chapters button.on{background:var(--red);border-color:var(--red);color:#fff}
+.chapters button.on{background:var(--red);border-color:var(--red);color:#140E0A}
 .chapters button.done{border-color:var(--line2);color:var(--fg)}
 /* stage */
 main{padding-block:28px 40px}
@@ -67,7 +67,7 @@ main{padding-block:28px 40px}
 .controls .sep{flex-basis:100%;height:0}
 .btn{border:1px solid var(--line2);background:var(--bg2);color:var(--fg);border-radius:8px;padding:7px 13px;font-weight:500;font-size:.9rem;transition:background .2s}
 .btn:hover{background:var(--line)}
-.btn.on{background:var(--red);border-color:var(--red);color:#fff}
+.btn.on{background:var(--red);border-color:var(--red);color:#140E0A}
 .btn.ghost{border-style:dashed;color:var(--muted)}
 .btn:focus-visible,.chapters button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 label.ctl{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.88rem}
@@ -82,7 +82,7 @@ input[type=range]{accent-color:var(--red);width:150px;max-width:40vw}
 .readout{font-variant-numeric:tabular-nums;color:var(--fg);font-weight:700}
 .navbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
 .navbar .btn{padding:10px 20px}
-.navbar .btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.navbar .btn.primary{background:var(--red);border-color:var(--red);color:#140E0A;font-weight:700}
 .hint{color:var(--dim);font-size:.82rem;text-align:center}
 /* start view */
 .hero{padding-block:30px 10px}
@@ -145,7 +145,7 @@ input[type=range]{accent-color:var(--red);width:150px;max-width:40vw}
 .hposter{background:#F5F1EE;color:#111;border-radius:10px;margin:18px;padding:28px;min-height:360px;position:relative;display:grid;align-content:start;gap:14px;overflow:hidden}
 .hposter .el{position:relative;transition:font-size .3s,color .3s,font-weight .3s;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
 .hposter .el .rank{position:absolute;right:-14px;top:-10px;width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-size:.8rem;display:grid;place-items:center;font-weight:700;font-family:var(--body);transition:background .3s}
-.hposter .el.r1 .rank{background:var(--red)}
+.hposter .el.r1 .rank{background:var(--red);color:#140E0A}
 .hposter .el.cta{display:inline-block;padding:.5em 1.4em;border-radius:999px;background:#111;color:#fff;justify-self:start}
 .hposter .el.cta.red{background:var(--red)}
 .hposter svg.eye{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -182,7 +182,7 @@ input[type=range]{accent-color:var(--red);width:150px;max-width:40vw}
 .sposter p{line-height:var(--lh,1.4);color:#333;max-width:var(--mw,100%)}
 .sposter .extra{display:flex;flex-wrap:wrap;gap:6px}
 .sposter .extra span{background:#111;color:#fff;padding:3px 10px;border-radius:999px;font-size:.78rem}
-.sposter .cta{align-self:flex-start;background:var(--red);color:#fff;padding:8px 20px;border-radius:999px;font-weight:700}
+.sposter .cta{align-self:flex-start;background:var(--red);color:#140E0A;padding:8px 20px;border-radius:999px;font-weight:700}
 .sposter.neg{background:repeating-linear-gradient(45deg,#f3d4d5 0 6px,#F5F1EE 6px 12px)}
 .sposter.neg .box{background:#F5F1EE;outline:2px solid #111;outline-offset:4px}
 /* summary */
@@ -206,7 +206,7 @@ input[type=range]{accent-color:var(--red);width:150px;max-width:40vw}
 .score{font-family:var(--display);font-size:3rem;color:var(--red)}
 /* footer / author */
 .author{margin-top:40px;border-top:1px solid var(--line);padding-block:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.author .av{width:70px;height:70px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;color:#fff;flex:none}
+.author .av{width:70px;height:70px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;color:#140E0A;flex:none}
 .author b{font-family:var(--display);font-size:1.3rem;display:block}
 .author p{color:var(--muted);font-size:.95rem}
 .author .ig{direction:ltr;display:inline-block;color:var(--fg);font-weight:700;text-decoration:none;border-bottom:1px solid var(--red)}
@@ -561,7 +561,7 @@ const msgNames={launch:'إطلاق منتج',offer:'عرض محدود',trust:'ب
 const feels={
  lux:{n:'فخامة',bg:'#0E0C0A',fg:'#F2E8D5',ac:'#C9A24A',hs:'2.6rem',hw:'normal',gap:'18px',pad:'40px',deco:'radial-gradient(circle at 70% 20%, rgba(201,162,74,.18), transparent 55%)',ctaStyle:'outline',align:'center',
    d:['ذهبي وأسود وقليل جدًا من الألوان','العنوان كبير لكن هادئ، لا يصرخ','فراغ كبير، الكلام قليل','إيقاع بطيء ومتماثل']},
- energy:{n:'طاقة',bg:'#E3262D',fg:'#FFFFFF',ac:'#FFD23F',hs:'4.2rem',hw:'bold',gap:'4px',pad:'22px',deco:'linear-gradient(115deg, transparent 55%, rgba(0,0,0,.25) 55%)',ctaStyle:'solid',align:'start',
+ energy:{n:'طاقة',bg:'#F0965C',fg:'#FFFFFF',ac:'#FFD23F',hs:'4.2rem',hw:'bold',gap:'4px',pad:'22px',deco:'linear-gradient(115deg, transparent 55%, rgba(0,0,0,.25) 55%)',ctaStyle:'solid',align:'start',
    d:['أحمر مع أصفر: مكمّلان شبه متقابلين','العنوان ضخم يملأ الإطار','فراغ قليل، كل شيء قريب','إيقاع سريع، غير متماثل']},
  calm:{n:'هدوء',bg:'#E6EEE8',fg:'#263A31',ac:'#6FA38F',hs:'2.2rem',hw:'normal',gap:'14px',pad:'36px',deco:'radial-gradient(circle at 30% 80%, rgba(111,163,143,.25), transparent 50%)',ctaStyle:'soft',align:'start',
    d:['أخضر فاتح وما يجاوره: انسجام','العنوان متوسط، لا ثقل','فراغ واسع مريح','إيقاع منتظم ومتدفّق']},
@@ -615,11 +615,11 @@ function drawB(){
   const tilt=clamp(diff*22,-9,9);
   let html=`<defs><pattern id="gridp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2A2A2F" stroke-width="1"/></pattern></defs>
   <rect width="800" height="420" fill="url(#gridp)"/>
-  <line x1="400" y1="20" x2="400" y2="345" stroke="#E3262D" stroke-dasharray="6 6" stroke-width="1.5" opacity=".7"/>
+  <line x1="400" y1="20" x2="400" y2="345" stroke="#F0965C" stroke-dasharray="6 6" stroke-width="1.5" opacity=".7"/>
   <text x="408" y="36" fill="#8C857F" font-size="13" font-family="Expo,Cairo,sans-serif">المحور</text>
   <g transform="rotate(${tilt} 400 350)"><rect x="70" y="344" width="660" height="10" rx="5" fill="#C4BCB4"/><circle cx="110" cy="349" r="16" fill="#1B1B1E" stroke="#C4BCB4" stroke-width="3"/><circle cx="690" cy="349" r="16" fill="#1B1B1E" stroke="#C4BCB4" stroke-width="3"/></g>
-  <path d="M370 410 L430 410 L400 356 Z" fill="#E3262D"/>`;
-  shapes.forEach((s,i)=>{const col=s.red?'#E3262D':COLS[i%COLS.length];const st=i===bsel?'stroke="#fff" stroke-width="3"':'';
+  <path d="M370 410 L430 410 L400 356 Z" fill="#F0965C"/>`;
+  shapes.forEach((s,i)=>{const col=s.red?'#F0965C':COLS[i%COLS.length];const st=i===bsel?'stroke="#fff" stroke-width="3"':'';
     html+=s.kind==='s'?`<rect data-i="${i}" x="${s.x-s.r}" y="${s.y-s.r}" width="${s.r*2}" height="${s.r*2}" rx="6" fill="${col}" ${st} style="cursor:grab"/>`:`<circle data-i="${i}" cx="${s.x}" cy="${s.y}" r="${s.r}" fill="${col}" ${st} style="cursor:grab"/>`;});
   bsvg.innerHTML=html;
   const balanced=Math.abs(diff)<0.12, sym=isSym();
@@ -683,7 +683,7 @@ let hState=[{s:64,b:true,r:true},{s:24,b:false,r:false},{s:16,b:false,r:false},{
 const hctl=$('#hctl');
 hState.forEach((st,i)=>{const row=document.createElement('div');row.className='hrow';row.innerHTML=`<label>${hNames[i]}</label><input type="range" min="12" max="96" value="${st.s}" data-hs="${i}" style="width:100%"><button class="btn" data-hb="${i}">عريض</button><button class="btn" data-hr="${i}">أحمر</button>`;hctl.appendChild(row);});
 function renderH(){
-  hEls.forEach((el,i)=>{const st=hState[i];el.style.fontSize=st.s+'px';el.style.fontWeight=st.b?'800':'400';el.style.fontFamily=i===0?'var(--display)':'var(--body)';if(!el.classList.contains('cta'))el.style.color=st.r?'#E3262D':'#111';else el.classList.toggle('red',st.r);
+  hEls.forEach((el,i)=>{const st=hState[i];el.style.fontSize=st.s+'px';el.style.fontWeight=st.b?'800':'400';el.style.fontFamily=i===0?'var(--display)':'var(--body)';if(!el.classList.contains('cta'))el.style.color=st.r?'#F0965C':'#111';else el.classList.toggle('red',st.r);
     $(`[data-hs="${i}"]`).value=st.s;$(`[data-hb="${i}"]`).classList.toggle('on',st.b);$(`[data-hr="${i}"]`).classList.toggle('on',st.r);});
   const w=hState.map((st,i)=>st.s*(st.b?1.25:1)*(st.r?1.6:1)*(i===0?1.05:1));
   const order=w.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);
@@ -696,7 +696,7 @@ function renderH(){
   else if(sorted[0]/sorted[1]>=1.6) setStatus('#st-h','ok','هرم واضح: بطل واحد ثم مساعد ثم تفاصيل');
   else setStatus('#st-h','warn','البطل ضعيف: العنوان والمساعد يتنافسان');
   const eye=$('#eyePath');eye.innerHTML='';
-  if(showEye){const P=$('#hposter').getBoundingClientRect();let d='';order.forEach(([v,i],k)=>{const r=hEls[i].getBoundingClientRect();const x=(r.left+r.width/2-P.left)/P.width*100,y=(r.top+r.height/2-P.top)/P.height*100;d+=(k?'L':'M')+x+' '+y+' ';});eye.innerHTML=`<path d="${d}" fill="none" stroke="#E3262D" stroke-width="1.2" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`;}
+  if(showEye){const P=$('#hposter').getBoundingClientRect();let d='';order.forEach(([v,i],k)=>{const r=hEls[i].getBoundingClientRect();const x=(r.left+r.width/2-P.left)/P.width*100,y=(r.top+r.height/2-P.top)/P.height*100;d+=(k?'L':'M')+x+' '+y+' ';});eye.innerHTML=`<path d="${d}" fill="none" stroke="#F0965C" stroke-width="1.2" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`;}
 }
 hctl.addEventListener('input',e=>{if(e.target.dataset.hs){hState[+e.target.dataset.hs].s=+e.target.value;renderH();}});
 hctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.hb){hState[+b.dataset.hb].b^=1;}if(b.dataset.hr){hState[+b.dataset.hr].r^=1;}renderH();});
@@ -740,7 +740,7 @@ function drawR(){
   const bi=Math.floor(n*0.62);
   let html='<rect width="800" height="240" fill="#121214"/>';
   bars.forEach((h,i)=>{const x=30+i*rGap,bw=Math.max(8,rGap*.42);let H=h*170;let fill=i===Math.floor(rT)%n&&rPlay?'#F5F1EE':'#C4BCB4';let extra='';
-    if(rBreak&&i===bi){fill='#E3262D';H=Math.min(190,H*1.5+30);extra=`<text x="${x+bw/2}" y="${200-H-10}" text-anchor="middle" fill="#E3262D" font-size="13" font-family="Expo,Cairo,sans-serif">هنا تتوقف العين</text>`;}
+    if(rBreak&&i===bi){fill='#F0965C';H=Math.min(190,H*1.5+30);extra=`<text x="${x+bw/2}" y="${200-H-10}" text-anchor="middle" fill="#F0965C" font-size="13" font-family="Expo,Cairo,sans-serif">هنا تتوقف العين</text>`;}
     html+=`<rect x="${x}" y="${200-H}" width="${bw}" height="${H}" rx="3" fill="${fill}"/>${extra}`;});
   html+='<line x1="20" y1="202" x2="780" y2="202" stroke="#3A3A41"/>';
   rsvg.innerHTML=html;
@@ -772,7 +772,7 @@ function persp(x0,d){const s=1/(1+5*d);return{x:vp.x+(x0-vp.x)*s,y:vp.y+(420-vp.
 function drawV(){
   let h=`<rect width="800" height="440" fill="#121214"/><rect y="${vp.y}" width="800" height="${440-vp.y}" fill="#17171A"/>`;
   h+=`<line x1="0" y1="${vp.y}" x2="800" y2="${vp.y}" stroke="#8C857F" stroke-dasharray="4 6"/><text x="12" y="${vp.y-8}" fill="#8C857F" font-size="13" font-family="Expo,Cairo,sans-serif">خط الأفق</text>`;
-  if(vLines){for(let i=0;i<=8;i++){const x0=i*100;h+=`<line x1="${x0}" y1="440" x2="${vp.x}" y2="${vp.y}" stroke="#E3262D" stroke-opacity=".28"/>`;}}
+  if(vLines){for(let i=0;i<=8;i++){const x0=i*100;h+=`<line x1="${x0}" y1="440" x2="${vp.x}" y2="${vp.y}" stroke="#F0965C" stroke-opacity=".28"/>`;}}
   // road
   const rl=persp(250,0),rr=persp(550,0);h+=`<path d="M${rl.x} 440 L${vp.x} ${vp.y} L${rr.x} 440 Z" fill="#242428"/>`;
   for(let d=0.02;d<1.2;d*=1.6){const a=persp(390,d),b=persp(410,d),c=persp(390,d*1.25),e=persp(410,d*1.25);h+=`<path d="M${a.x} ${a.y} L${b.x} ${b.y} L${e.x} ${e.y} L${c.x} ${c.y}Z" fill="#E3B23C" opacity=".9"/>`;}
@@ -780,11 +780,11 @@ function drawV(){
   [0.05,0.18,0.38,0.7].forEach(d=>{const p=persp(150,d);const H=180*p.s;h+=`<rect x="${p.x-4*p.s}" y="${p.y-H}" width="${8*p.s}" height="${H}" fill="#C4BCB4"/><circle cx="${p.x}" cy="${p.y-H}" r="${9*p.s}" fill="#E3B23C"/>`;});
   // person
   const P=persp(640,vDepth);const Hp=200*P.s;
-  h+=`<g><ellipse cx="${P.x}" cy="${P.y}" rx="${20*P.s}" ry="${5*P.s}" fill="#000" opacity=".4"/><rect x="${P.x-16*P.s}" y="${P.y-Hp*0.62}" width="${32*P.s}" height="${Hp*0.62}" rx="${8*P.s}" fill="#E3262D"/><circle cx="${P.x}" cy="${P.y-Hp*0.78}" r="${16*P.s}" fill="#F5F1EE"/></g>`;
+  h+=`<g><ellipse cx="${P.x}" cy="${P.y}" rx="${20*P.s}" ry="${5*P.s}" fill="#000" opacity=".4"/><rect x="${P.x-16*P.s}" y="${P.y-Hp*0.62}" width="${32*P.s}" height="${Hp*0.62}" rx="${8*P.s}" fill="#F0965C"/><circle cx="${P.x}" cy="${P.y-Hp*0.78}" r="${16*P.s}" fill="#F5F1EE"/></g>`;
   h+=`<text x="${P.x}" y="${P.y-Hp-10}" text-anchor="middle" fill="#F5F1EE" font-size="14" font-family="Expo,Cairo,sans-serif">${Math.round(P.s*100)}٪ من الحجم</text>`;
   if(vThirds){h+=`<g stroke="#5BA7D6" stroke-opacity=".8" stroke-dasharray="5 5">${[1,2].map(i=>`<line x1="${800*i/3}" y1="0" x2="${800*i/3}" y2="440"/><line x1="0" y1="${440*i/3}" x2="800" y2="${440*i/3}"/>`).join('')}</g>`;[1,2].forEach(i=>[1,2].forEach(j=>h+=`<circle cx="${800*i/3}" cy="${440*j/3}" r="6" fill="#5BA7D6"/>`));}
   if(vGolden){const g=0.618;h+=`<g stroke="#E3B23C" stroke-opacity=".9" stroke-dasharray="6 4" fill="none"><rect x="0" y="0" width="${800*g}" height="440"/><rect x="${800*g}" y="0" width="${800*(1-g)}" height="${440*g}"/><rect x="${800*g}" y="${440*g}" width="${800*(1-g)*(1-g)}" height="${440*(1-g)}"/></g><text x="${800*g+8}" y="${440*g-8}" fill="#E3B23C" font-size="13" font-family="Expo,Cairo,sans-serif">1 : 1.618</text>`;}
-  h+=`<circle id="vpH" cx="${vp.x}" cy="${vp.y}" r="22" fill="#E3262D" fill-opacity=".15" stroke="#E3262D" style="cursor:grab"/><circle cx="${vp.x}" cy="${vp.y}" r="6" fill="#E3262D" pointer-events="none"/><text x="${vp.x+28}" y="${vp.y+5}" fill="#E3262D" font-size="13" font-family="Expo,Cairo,sans-serif">نقطة التلاشي</text>`;
+  h+=`<circle id="vpH" cx="${vp.x}" cy="${vp.y}" r="22" fill="#F0965C" fill-opacity=".15" stroke="#F0965C" style="cursor:grab"/><circle cx="${vp.x}" cy="${vp.y}" r="6" fill="#F0965C" pointer-events="none"/><text x="${vp.x+28}" y="${vp.y+5}" fill="#F0965C" font-size="13" font-family="Expo,Cairo,sans-serif">نقطة التلاشي</text>`;
   vsvg.innerHTML=h;
   const angle=vp.y<130?'نظرة من الأسفل: الموضوع يبدو عظيمًا':vp.y>230?'نظرة من الأعلى: الموضوع يبدو صغيرًا':'نظرة بمستوى العين: حيادية وواقعية';
   setStatus('#st-v',vDepth>.6?'warn':'ok',`الشخص على ${Math.round(P.s*100)}٪ · البعيد أصغر من القريب · ${angle}`);

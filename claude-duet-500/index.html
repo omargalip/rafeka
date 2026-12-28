@@ -15,11 +15,11 @@
 @font-face{font-family:"RafExpo";src:url(../shared/rafexpo-500.woff) format("woff");font-weight:500;font-display:swap}
 @font-face{font-family:"RafExpo";src:url(../shared/rafexpo-700.woff) format("woff");font-weight:700;font-display:swap}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}
-:root{--bg:#EEEBE6;--paper:#FFFFFF;--ink:#16130F;--muted:#6E6760;--line:#D9D3CB;--red:#E00000;--redsoft:#FBE3E1;--good:#0F7A4A;--goodsoft:#E1F2E8;--code:#F6F3EF;
- --night:#0E0C0B;--nightink:#F4F1EC;--nightmuted:#A39A90;--nightline:#2C2724;--brand:#E00000;
+:root{--bg:#140E0A;--paper:#1D140E;--ink:#F7ECDE;--muted:#C9B8A4;--line:#4A3322;--red:#F0965C;--redsoft:#3A2616;--good:#0F7A4A;--goodsoft:#E1F2E8;--code:#0E0906;
+ --night:#0E0906;--nightink:#F7ECDE;--nightmuted:#C9B8A4;--nightline:#4A3322;--brand:#F0965C;
  --display:"RafCamel","RafExpo",Tahoma,sans-serif;--body:"RafExpo",Tahoma,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151311;--paper:#1F1C19;--ink:#F2EEE8;--muted:#A79E94;--line:#36312C;--red:#FF4A3D;--redsoft:#3A1C19;--good:#4FD08F;--goodsoft:#16301F;--code:#191614;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#151311;--paper:#1F1C19;--ink:#F2EEE8;--muted:#A79E94;--line:#36312C;--red:#FF4A3D;--redsoft:#3A1C19;--good:#4FD08F;--goodsoft:#16301F;--code:#191614;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140E0A;--paper:#1D140E;--ink:#F7ECDE;--muted:#C9B8A4;--line:#4A3322;--red:#F0965C;--redsoft:#3A2616;--good:#4FD08F;--goodsoft:#16301F;--code:#0E0906;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#140E0A;--paper:#1D140E;--ink:#F7ECDE;--muted:#C9B8A4;--line:#4A3322;--red:#F0965C;--redsoft:#3A2616;--good:#4FD08F;--goodsoft:#16301F;--code:#0E0906;color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;direction:rtl}
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px;display:flex;flex-direction:column;gap:56px}
 .hero{display:flex;flex-direction:column;gap:14px}
@@ -33,7 +33,7 @@ h1 em{font-style:normal;color:var(--red)}
 .toc b{color:var(--red);font-family:var(--display)}
 .rule,.setup{display:flex;flex-direction:column;gap:20px;scroll-margin-top:16px}
 .rh{display:flex;gap:16px;align-items:center}
-.num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);font-weight:800;font-size:30px;display:grid;place-items:center;line-height:1}
+.num{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#140E0A;font-family:var(--display);font-weight:800;font-size:30px;display:grid;place-items:center;line-height:1}
 .rh h2,.setup h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,40px);margin:0;line-height:1.3}
 .en{margin:0;color:var(--muted);font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--body);direction:ltr;text-align:right}
 .lead{margin:0;font-size:20px;font-weight:500;max-width:60ch}
@@ -98,7 +98,7 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 .sec>h2.plain{font-family:var(--display);font-weight:700;font-size:clamp(28px,5vw,38px);margin:0;line-height:1.3}
 .formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;padding:0;list-style:none}
 .formula li{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700}
-.formula li.k{background:var(--red);border-color:var(--red);color:#fff}
+.formula li.k{background:var(--red);border-color:var(--red);color:#140E0A}
 .formula .plus{border:0;background:none;padding:0;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -131,7 +131,7 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 .story p{margin:0}
 .five{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:f}
 .five li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:18px}
-.five li::before{content:counter(f);width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--display);font-size:20px;display:grid;place-items:center}
+.five li::before{content:counter(f);width:40px;height:40px;border-radius:50%;background:var(--red);color:#140E0A;font-family:var(--display);font-size:20px;display:grid;place-items:center}
 .five li span{display:block;font-weight:400;font-size:15px;color:var(--muted)}
 .five li.star{border-color:var(--red);background:var(--redsoft)}
 .q{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,44px);line-height:1.3;text-align:center;padding:26px 18px;border-radius:22px;background:var(--paper);border:1px solid var(--line)}
@@ -162,7 +162,7 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
 .course .gal img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--body);font-weight:700;font-size:17px;text-decoration:none;border-radius:999px;padding:13px 24px;line-height:1.2}
-.btn.wa{background:var(--brand);color:#fff}
+.btn.wa{background:var(--brand);color:#140E0A}
 .btn.wa:hover,.btn.wa:focus-visible{background:#ff1a1a;outline:none}
 .btn.ghost{border:1px solid var(--nightline);color:var(--nightink)}
 .btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--brand);outline:none}
@@ -239,7 +239,7 @@ figcaption{display:flex;gap:10px;align-items:center;padding:12px 14px;font-size:
  <p class="src">المصادر: <a href="https://support.claude.com/en/articles/18709048-claude-duet-promotional-credit-december-offer" target="_blank" rel="noopener">Claude Help Center: Claude Duet promotional credit (December offer)</a> · <a href="https://support.claude.com/en/articles/18518702-claude-duet-promotional-credit" target="_blank" rel="noopener">عرض تشرين التاني</a> · <a href="https://www.anthropic.com/legal/promotion-credit-terms" target="_blank" rel="noopener">شروط العرض</a> · <a href="https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries" target="_blank" rel="noopener">9to5Mac</a>. الشروط ممكن تتغير من Anthropic بأي وقت، ارجع للمصدر الرسمي.</p>
 </section>
 
-<aside class="mini" id="course"><img src="../shared/rafeka-logo.png" alt="" class="ml"><p>هالملف جزء صغير من اللي منشتغله بكورس «إنشاء المحتوى المرئي بالذكاء الاصطناعي». <a href="../ai-course/brochure/">لمزيد من تفاصيل الكورس</a> · <a href="https://wa.me/905364886676?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%85%D8%B1%D8%8C%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%85%D9%84%D9%81%20%C2%AB%D8%B9%D8%B1%D8%B6%20%D9%83%D9%84%D9%88%D8%AF%20500%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%C2%BB%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A." target="_blank" rel="noopener">للحجز تواصل معنا عالواتساب</a></p></aside>
+<aside class="mini" id="course"><img src="../shared/rafeka-logo.png" alt="" class="ml"><p>هالملف جزء صغير من اللي منشتغله بكورس «إنشاء المحتوى المرئي بالذكاء الاصطناعي». <a href="https://omargalip.github.io/rafeka/course/">لمزيد من تفاصيل الكورس</a> · <a href="https://wa.me/905364886676?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B9%D9%85%D8%B1%D8%8C%20%D9%88%D8%B5%D9%84%D9%86%D9%8A%20%D9%85%D9%84%D9%81%20%C2%AB%D8%B9%D8%B1%D8%B6%20%D9%83%D9%84%D9%88%D8%AF%20500%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%C2%BB%20%D9%88%D8%A8%D8%AF%D9%8A%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A." target="_blank" rel="noopener">للحجز تواصل معنا عالواتساب</a></p></aside>
 
 <section class="author" aria-label="عن عمر غالب">
   <img class="mk" src="../shared/mark-red.png" alt="">
