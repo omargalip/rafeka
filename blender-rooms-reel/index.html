@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كيف انعمل ريل الغرف ببلندر وكلود</title>
+<meta name="description" content="الريل كله انعمل ببلندر وكلود، بدون مولدات فيديو مدفوعة. الأدوات، الخطوات، وبرومت جاهز تنسخه وتبلّش فيه.">
+<meta name="theme-color" content="#140E0A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="عمر غالب">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="كيف انعمل ريل الغرف ببلندر وكلود">
+<meta property="og:description" content="بدون مولدات فيديو مدفوعة. الأدوات، الخطوات، وبرومت جاهز تنسخه وتبلّش فيه.">
+<meta property="og:url" content="https://omargalip.github.io/rafeka/blender-rooms-reel/">
+<meta property="og:image" content="https://omargalip.github.io/rafeka/blender-rooms-reel/assets/poster.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="1280">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="hero wrap">
+  <p class="eyebrow"><span class="star" aria-hidden="true">✦</span> ملف الريل من عمر غالب</p>
+  <h1>هالريل كله انعمل <em>ببلندر وكلود</em></h1>
+  <p class="sub">بدون مولدات فيديو مدفوعة. بلندر مجاني، وكلود بيكتب الشغل، وأنت المخرج.</p>
+
+  <div class="player" id="player">
+    <button class="play" type="button" id="playBtn" aria-label="شغّل الريل">
+      <img src="assets/poster.jpg" alt="لقطة من ريل الغرف ببلندر" width="720" height="1280" fetchpriority="high">
+      <span class="playicon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.500z" fill="currentColor"/></svg></span>
+      <span class="playlabel">شغّل الريل · 42 ثانية</span>
+    </button>
+  </div>
+
+  <a class="btn primary" href="#prompt">خدني عالبرومت الجاهز <span aria-hidden="true">↓</span></a>
+
+  <ul class="facts" aria-label="أرقام الريل">
+    <li><b><bdi>41.67</bdi></b><span>ثانية</span></li>
+    <li><b><bdi>1000</bdi></b><span>صورة بالريل</span></li>
+    <li><b><bdi>2000</bdi></b><span>صورة انرندرت</span></li>
+    <li><b>~3</b><span>ساعات رندر</span></li>
+  </ul>
+  <p class="honest">الريل قياسه <bdi>1080×1920</bdi> بسرعة 24 صورة بالثانية، وانرندر مرتين: مرة بالألوان ومرة خطوط بلندر، على لابتوب بكرت <bdi>RTX 3060</bdi> (ذاكرة 6 غيغا) ورام 16 غيغا. وبصراحة: مو برومت واحد وخلص. صار تعديلات كتير خطوة بخطوة على أكتر من يوم.</p>
+</header>
+
+<main>
+
+<section class="wrap sec" id="compare" aria-labelledby="h-compare">
+  <p class="kicker">01</p>
+  <h2 id="h-compare">قبل وبعد</h2>
+  <p class="lead">اسحب المقبض بين خطوط بلندر والنتيجة. سبع لقطات من الريل.</p>
+
+  <div class="compare" id="compareBox">
+    <div class="stage" id="stage" dir="ltr">
+      <img class="img-after" id="imgAfter" alt="" width="720" height="1280">
+      <img class="img-before" id="imgBefore" alt="" width="720" height="1280">
+      <span class="tagc tag-before">خطوط بلندر</span>
+      <span class="tagc tag-after">النتيجة</span>
+      <span class="handle" aria-hidden="true"><i><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+      <input class="range" id="range" type="range" min="0" max="100" value="50" step="0.5" aria-label="اسحب للمقارنة بين خطوط بلندر والنتيجة">
+    </div>
+    <div class="shots" role="tablist" aria-label="اللقطات" id="shots"></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="tools" aria-labelledby="h-tools">
+  <p class="kicker">02</p>
+  <h2 id="h-tools">شو استعملنا</h2>
+  <div class="grid">
+    <article class="card">
+      <h3><bdi>Blender 5.3</bdi></h3>
+      <p class="pill">مجاني</p>
+      <p>فيه كل المشاهد والإضاءة والكاميرا والرندر (<bdi>Cycles</bdi>).</p>
+    </article>
+    <article class="card">
+      <h3><bdi>Claude Opus 5.6</bdi></h3>
+      <p class="pill warm">عن طريق <bdi>Claude Code</bdi></p>
+      <p>كتب أكواد بايثون اللي بتبني المشاهد وبتحركها جوا بلندر.</p>
+    </article>
+    <article class="card">
+      <h3><bdi>faster-whisper</bdi></h3>
+      <p class="pill">مجاني</p>
+      <p>بيطلّع توقيت كل كلمة من التسجيل على الجهاز نفسه.</p>
+    </article>
+    <article class="card">
+      <h3>بايثون و<bdi>ffmpeg</bdi></h3>
+      <p class="pill">مجانيين</p>
+      <p>للموسيقى والمؤثرات وتجميع الفيديو.</p>
+    </article>
+    <article class="card">
+      <h3><bdi>Poly Haven</bdi></h3>
+      <p class="pill">مجاني · <bdi>CC0</bdi></p>
+      <p>موديلات وخامات: أثاث، كيك، كتب، نباتات، خشب، قماش.</p>
+      <a class="link" href="https://polyhaven.com" target="_blank" rel="noopener"><bdi>polyhaven.com</bdi> <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card">
+      <h3><bdi>Human Base Meshes</bdi></h3>
+      <p class="pill">مجاني · <bdi>CC0</bdi></p>
+      <p>جسم أساسي من <bdi>Blender Studio</bdi>، وفوقه انبنت شخصيتي.</p>
+    </article>
+    <article class="card wide">
+      <h3>صوتي أنا</h3>
+      <p>مسجّل عادي، وكل الحركة ماشية عليه.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec" id="skills" aria-labelledby="h-skills">
+  <p class="kicker">03</p>
+  <h2 id="h-skills">السكيلات</h2>
+  <p class="lead">كلها انقرأت كمرجع للإخراج والتحريك، وما انركّب منها شي على الجهاز.</p>
+  <div class="grid">
+    <article class="card">
+      <h3><bdi>fpv-3d-reel</bdi></h3>
+      <p>وصفة ريل كامل ثلاثي الأبعاد بكاميرا طايرة، ومعه سكريبت الكلام العربي المجسّم اللي استعملناه. صاحبه <bdi>ahmedfilmmaker.1</bdi>، والملفات عنده بحسابه.</p>
+      <div class="links">
+        <a class="link" href="https://www.instagram.com/reel/DhYTGoHo9t-/" target="_blank" rel="noopener">الريل الأصلي <span aria-hidden="true">↗</span></a>
+        <a class="link" href="https://www.instagram.com/ahmedfilmmaker.1/" target="_blank" rel="noopener">حسابه <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card">
+      <h3><bdi>visual-skills</bdi></h3>
+      <p>الإخراج، شد انتباه المشاهد، السرعة، والكاميرا والإضاءة. من <bdi>smixs</bdi> برخصة <bdi>CC BY 4.0</bdi>.</p>
+      <a class="link" href="https://github.com/smixs/visual-skills" target="_blank" rel="noopener">افتحه على <bdi>GitHub</bdi> <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card">
+      <h3><bdi>blender-procedural-animation-skill</bdi></h3>
+      <p>التحريك والإضاءة وتوزيع المشهد ببلندر. رخصة <bdi>MIT</bdi>.</p>
+      <a class="link" href="https://github.com/remi-kailli/blender-procedural-animation-skill" target="_blank" rel="noopener">افتحه على <bdi>GitHub</bdi> <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card">
+      <h3><bdi>claude-animation-skill</bdi></h3>
+      <p>حركات الكاميرا والعدسات. رخصة <bdi>MIT</bdi>.</p>
+      <a class="link" href="https://github.com/DisturbedMediaGroup/claude-animation-skill" target="_blank" rel="noopener">افتحه على <bdi>GitHub</bdi> <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="card wide">
+      <h3><bdi>animation-principles</bdi></h3>
+      <p>مبادئ ديزني الـ12: الوزن والتوقيت والمبالغة. رخصة <bdi>MIT</bdi>.</p>
+      <a class="link" href="https://github.com/dylantarre/animation-principles" target="_blank" rel="noopener">افتحه على <bdi>GitHub</bdi> <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap sec" id="steps" aria-labelledby="h-steps">
+  <p class="kicker">04</p>
+  <h2 id="h-steps">كيف انعمل</h2>
+  <ol class="steps">
+    <li><h3>الفكرة والنص</h3><p>نص قصير، كل جملة فيه إلها صورة واضحة.</p></li>
+    <li><h3>التسجيل</h3><p>الصوت أول شي، وبعده كل شي بيمشي عليه.</p></li>
+    <li><h3>توقيت الكلمات</h3><p>نعرف كل كلمة بأي ثانية بتنقال.</p></li>
+    <li><h3>خطة المخرج</h3><p>جدول لقطة بلقطة: الكلمة، شو بيصير، الكاميرا، الضو، الصوت. والفكرة اللي بتربط الريل: لمبة المكتب بتوقع وبتتدحرج من عالم لعالم.</p></li>
+    <li><h3>بناء الغرف</h3><p>كل غرفة لحالها، من الأشكال البسيطة للخامات.</p></li>
+    <li><h3>الإضاءة</h3><p>ضو رئيسي واحد مع ظلال، ضو خفيف يعبّي، ولمعة من ورا.</p></li>
+    <li><h3>الحركة والكاميرا</h3><p>عدسة واسعة وقت السرعة، وعدسة طويلة عالكلمات.</p></li>
+    <li><h3>نسخة خفيفة كاملة بالصوت</h3><p>نفحصها كل نص ثانية، ونصلّح قبل الرندر الغالي.</p></li>
+    <li><h3>الرندر النهائي</h3><p>صورة صورة، وبعدها التجميع مع الصوت.</p></li>
+  </ol>
+</section>
+
+<section class="wrap sec" id="prompt" aria-labelledby="h-prompt">
+  <p class="kicker">05</p>
+  <h2 id="h-prompt">البرومت الجاهز</h2>
+  <p class="lead">انسخه، عبّي الأقواس بمعلوماتك، والصقه بـ<bdi>Claude Code</bdi>.</p>
+  <div class="promptbox big">
+    <div class="bar">
+      <span>برومت الريل الكامل</span>
+      <button class="copy" type="button" data-copy="mainPrompt">انسخ</button>
+    </div>
+    <pre id="mainPrompt" dir="rtl" tabindex="0">أنت مخرج أنيميشن ثلاثي الأبعاد وخبير Blender Python. بدي تعمل معي ريل عمودي 1080×1920 ببلندر، كله 3D، وماشي على صوتي.
+
+معلوماتي:
+- فكرة الريل: [اكتب فكرتك بجملة]
+- النص: [الصق نصك]
+- ملف الصوت: [مكان الملف على جهازك]
+- الجو والألوان: [مثلاً: مكتب خشب غامق بضو أصفر، وبعدها عالم ملوّن]
+- جهازي: [كرت الشاشة والرام]
+
+امشي بهالترتيب، ووقف بعد كل خطوة لأوافق:
+1. افحص إذا Blender وffmpeg وPython موجودين. إذا في شي ناقص، قلي اسمه وحجمه قبل ما تنزّله.
+2. فرّغ الصوت مع توقيت كل كلمة، وخليني راجع النص.
+3. اعمل خطة لقطة بلقطة: الوقت، الكلمة، شو بيصير، الكاميرا والعدسة، الإضاءة، الصوت، وكيف منتقل للي بعدها. كل جملة تنعرض بفكرة غير متوقعة بتعبّر عن معناها. لازم يصير شي جديد كل أقل من ثانية، وغرض واحد يربط كل المشاهد.
+4. ابني كل غرفة بسكريبت Python لحاله. استعمل موديلات مجانية برخصة CC0 بس، وسجّل مصدر كل ملف.
+5. اعمل الكلمات المهمة مجسمات 3D جوا المشهد، والحروف العربية موصولة صح. كل كلمة تطلع بطريقة من معناها.
+6. الإضاءة: ضو رئيسي واحد بظلال واضحة، ضو تعبئة خفيف، لمعة من ورا، وخلفية أغمق من البطل. ممنوع الضو العام المسطّح.
+7. الكاميرا: من 18 لـ24 مم وقت السرعة، ومن 40 لـ60 مم عالكلمات، مع بلور خفيف. وخلي كل كلمة ثابتة نص ثانية لتنقرأ.
+8. فرجيني صور ثابتة لأهم اللحظات قبل أي تحريك.
+9. بعد موافقتي، ارندر نسخة كاملة بجودة خفيفة مع الصوت. افحصها كل نص ثانية وصلّح أي لحظة واقفة.
+10. ما تبلّش الرندر النهائي إلا بموافقتي. احفظ كل صورة لحالها لنقدر نكمّل إذا طفى الجهاز، وشغّل بلندر مرة وحدة بس، وراقب حرارة الكرت.
+11. جمّع الفيديو مع الصوت والموسيقى والمؤثرات بمستوى حوالي -14 LUFS، وخلي الكلام المهم بعيد عن أزرار إنستغرام.
+
+احكي معي بلهجة بسيطة، وفرجيني صور بدل الكود.</pre>
+    <div class="bar foot">
+      <span class="hint" id="mainHint" role="status" aria-live="polite"></span>
+      <button class="copy solid" type="button" data-copy="mainPrompt">انسخ البرومت كله</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="fixes" aria-labelledby="h-fixes">
+  <p class="kicker">06</p>
+  <h2 id="h-fixes">برومتات التعديل</h2>
+  <p class="lead">لما شي ما يعجبك بالنتيجة، انسخ اللي بيناسبك.</p>
+  <div class="minis">
+    <div class="promptbox mini"><div class="bar"><span>الإضاءة مسطّحة</span><button class="copy" type="button" data-copy="fx1">انسخ</button></div><pre id="fx1" dir="rtl" tabindex="0">الإضاءة بهالغرفة مسطّحة. طفّي الأضواء العامة، وخلي ضو رئيسي واحد من الجنب مع ظلال، وغمّق الخلفية.</pre></div>
+    <div class="promptbox mini"><div class="bar"><span>الكلمة ما عم تنقرأ</span><button class="copy" type="button" data-copy="fx2">انسخ</button></div><pre id="fx2" dir="rtl" tabindex="0">الكلمة ما عم تنقرأ. زيد التباين مع الخلفية، واستعمل عدسة أطول، وثبّت الكاميرا عليها نص ثانية.</pre></div>
+    <div class="promptbox mini"><div class="bar"><span>لحظات واقفة</span><button class="copy" type="button" data-copy="fx3">انسخ</button></div><pre id="fx3" dir="rtl" tabindex="0">افحص الفيديو كل نص ثانية، وعطيني جدول بأي لحظة ما بيصير فيها شي جديد، وصلّحها.</pre></div>
+    <div class="promptbox mini"><div class="bar"><span>الكلمة بدها وزن</span><button class="copy" type="button" data-copy="fx4">انسخ</button></div><pre id="fx4" dir="rtl" tabindex="0">خلي الكلمة إلها وزن: بتوقع بسرعة، بتهز المكان، وبتثبت.</pre></div>
+    <div class="promptbox mini"><div class="bar"><span>نسخة خطوط بلندر</span><button class="copy" type="button" data-copy="fx5">انسخ</button></div><pre id="fx5" dir="rtl" tabindex="0">ارندر نفس الفيديو كخطوط رمادية بدون ألوان، لأحطه جنب النتيجة.</pre></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="mistakes" aria-labelledby="h-mistakes">
+  <p class="kicker">07</p>
+  <h2 id="h-mistakes">أغلاط وقعنا فيها</h2>
+  <ul class="mistakes">
+    <li><b>رندرنا قبل ما نتفق على الشكل.</b> صور ثابتة أول بتوفّر ساعات.</li>
+    <li><b>زدنا أضواء ليصير المشهد أحلى، فصار مسطّح.</b> الحل كان ضو أقل وظلال أكتر.</li>
+    <li><b>بلور الكاميرا كان زايد.</b> فنقصناه للنص.</li>
+    <li><b>اللابتوب طفى والرندر عند الصورة 952 من 1000.</b> ما ضاع شي، لأن كل صورة محفوظة لحالها.</li>
+  </ul>
+</section>
+
+<section class="wrap sec" id="faq" aria-labelledby="h-faq">
+  <p class="kicker">08</p>
+  <h2 id="h-faq">أسئلة سريعة</h2>
+  <div class="faq">
+    <details open>
+      <summary>لازم أعرف بلندر؟</summary>
+      <p>مو شرط لتبلّش، بس لازم تعرف شو بدك وتوصفه وتراجع كل خطوة.</p>
+    </details>
+    <details>
+      <summary>كله مجاني؟</summary>
+      <p>بلندر والموديلات اللي استعملناها مجانية. كلود إله خطط، والخطط بتتغير: افتح صفحة الأسعار الرسمية وشوف أي خطة فيها <bdi>Claude Code</bdi> اليوم.</p>
+      <a class="link" href="https://claude.com/pricing" target="_blank" rel="noopener">صفحة أسعار كلود الرسمية <span aria-hidden="true">↗</span></a>
+    </details>
+    <details>
+      <summary>جهازي ضعيف؟</summary>
+      <p>بيشتغل، بس الرندر بيطوّل. قلّل القياس أو مدة الفيديو.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap end">
+  <p class="star big" aria-hidden="true">✦</p>
+  <h2>تابعني لأنه الجاي أجمل</h2>
+  <a class="btn primary" href="https://www.instagram.com/omarghalip/" target="_blank" rel="noopener">تابعني على إنستغرام <bdi>@omarghalip</bdi></a>
+
+  <p class="course">عندنا كورس ذكاء اصطناعي لصناعة المحتوى المرئي. <a href="https://omargalip.github.io/rafeka/ai-course/brochure/" target="_blank" rel="noopener">شو بالكورس؟</a> · <a href="https://wa.me/905364886676" target="_blank" rel="noopener">للحجز تواصل معنا عالواتساب</a></p>
+
+  <div class="credits">
+    <h3>حقوق المصادر</h3>
+    <ul>
+      <li><bdi>fpv-3d-reel</bdi>: فكرة ووصفة <bdi>ahmedfilmmaker.1</bdi>، وملفاته عنده بحسابه.</li>
+      <li><bdi>visual-skills</bdi> من <bdi>smixs</bdi>، رخصة <bdi>CC BY 4.0</bdi>.</li>
+      <li><bdi>blender-procedural-animation-skill</bdi> من <bdi>remi-kailli</bdi>، رخصة <bdi>MIT</bdi>.</li>
+      <li><bdi>claude-animation-skill</bdi> من <bdi>DisturbedMediaGroup</bdi>، رخصة <bdi>MIT</bdi>.</li>
+      <li><bdi>animation-principles</bdi> من <bdi>dylantarre</bdi>، رخصة <bdi>MIT</bdi>.</li>
+      <li>الموديلات والخامات من <bdi>Poly Haven</bdi>، والجسم الأساسي من <bdi>Blender Studio</bdi>، كلها <bdi>CC0</bdi>.</li>
+    </ul>
+  </div>
+  <p class="sig">عمر غالب</p>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
